@@ -1,4 +1,3 @@
-
 const express = require('express');
 
 const router = express.Router();
@@ -8,7 +7,9 @@ const { verificarToken } = require('../middlewares/authMiddleware');
 const {
   iniciarSuscripcionForo,
   agregarCliente,
-  eliminarCliente
+  eliminarCliente,
+  agregarClienteMensajes,
+  eliminarClienteMensajes
 } = require('../services/tiempoRealService');
 
 // Iniciar una única suscripción compartida a Supabase Realtime.
@@ -18,11 +19,9 @@ iniciarSuscripcionForo();
 router.use(verificarToken);
 
 /**
- * Conexión SSE para recibir notificaciones del foro.
- * El cliente recibe avisos y después consulta nuevamente
- * las publicaciones mediante la API autenticada.
+ * Configuración común para conexiones SSE.
  */
-router.get('/foro', (req, res) => {
+function configurarConexionSSE(res) {
   res.status(200);
 
   res.set({
@@ -34,25 +33,52 @@ router.get('/foro', (req, res) => {
 
   res.flushHeaders();
 
-  // Indicar al navegador cuánto esperar antes de reconectar.
   res.write('retry: 5000\n\n');
-
-  // Mensaje inicial para confirmar que la conexión está activa.
   res.write(': conexión establecida\n\n');
+}
+
+/**
+ * Conexión SSE para recibir notificaciones del foro.
+ */
+router.get('/foro', (req, res) => {
+  configurarConexionSSE(res);
 
   agregarCliente(res);
 
-  // Mantener activa la conexión y evitar que intermediarios la cierren.
   const heartbeat = setInterval(() => {
-    if (!res.writableEnded) {
+    if (!res.writableEnded && !res.destroyed) {
       res.write(': heartbeat\n\n');
     }
   }, 25000);
 
-  // Limpiar recursos cuando el usuario cierra la conexión.
-  req.on('close', () => {
+  // Limpiar la conexión cuando se cierre la respuesta.
+  res.on('close', () => {
     clearInterval(heartbeat);
     eliminarCliente(res);
+  });
+});
+
+/**
+ * Conexión SSE privada para recibir mensajes nuevos.
+ * Cada usuario recibe únicamente sus propias notificaciones.
+ */
+router.get('/mensajes', (req, res) => {
+  configurarConexionSSE(res);
+
+  const usuarioId = req.usuario.id;
+
+  agregarClienteMensajes(usuarioId, res);
+
+  const heartbeat = setInterval(() => {
+    if (!res.writableEnded && !res.destroyed) {
+      res.write(': heartbeat\n\n');
+    }
+  }, 25000);
+
+  // Limpiar únicamente la conexión del usuario correspondiente.
+  res.on('close', () => {
+    clearInterval(heartbeat);
+    eliminarClienteMensajes(usuarioId, res);
   });
 });
 

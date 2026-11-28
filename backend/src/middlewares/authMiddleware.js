@@ -1,5 +1,5 @@
-
 const { createClient } = require('@supabase/supabase-js');
+const supabaseAdmin = require('../config/supabaseAdmin');
 
 const {
     obtenerSesion,
@@ -151,9 +151,22 @@ const verificarToken = async (req, res, next) => {
         }
 
         // 6. Entregar la identidad verificada a los controladores.
+        const { data: perfil, error: errorPerfil } = await supabaseAdmin
+            .from('perfiles')
+            .select('rol')
+            .eq('id', data.user.id)
+            .single();
+        if (errorPerfil || !perfil) {
+            return res.status(403).json({
+                success: false,
+                codigo: 'PERFIL_NO_ENCONTRADO',
+                mensaje: 'No se encontró el perfil del usuario.'
+            });
+        }
         req.usuario = {
             id: data.user.id,
-            email: data.user.email
+            email: data.user.email,
+            rol: perfil.rol
         };
 
         // Disponible únicamente dentro del backend.

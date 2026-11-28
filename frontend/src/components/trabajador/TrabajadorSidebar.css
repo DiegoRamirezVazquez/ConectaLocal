@@ -221,34 +221,120 @@
 
 /* ---------- Responsivo del menú lateral ---------- */
 
+
+/* RESPONSIVO DEL MENÚ LATERAL */
 @media (max-width: 900px) {
-  .td-sidebar {
-    position: static;
-    height: auto;
-    flex-direction: row;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 10px 16px;
-    padding: 14px 18px;
-    overflow: visible;
-  }
+    .td-sidebar {
+        position: relative;
+        top: auto;
+        width: 100%;
+        height: auto;
+        min-width: 0;
+        box-sizing: border-box;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+        padding: 12px 16px;
+        overflow: hidden;
+    }
+    .td-marca {
+        margin: 0;
+        flex: 1;
+    }
+    .td-perfil,
+    .td-menu-label,
+    .td-sidebar-separador {
+        display: none;
+    }
+    .td-nav {
+        display: flex;
+        flex-direction: row;
+        order: 3;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        gap: 6px;
+        overflow-x: auto;
+        overflow-y: hidden;
+        padding: 3px 0 8px;
+        scrollbar-width: thin;
+    }
+    .td-enlace {
+        display: inline-flex;
+        flex: 0 0 auto;
+        width: auto;
+        white-space: nowrap;
+        padding: 10px 12px;
+        font-size: 13px;
+    }
+    .td-logout {
+        width: auto;
+        margin: 0 0 0 auto;
+        padding: 0;
+    }
+    .td-sidebar .td-logout button {
+        width: auto;
+        padding: 9px 12px;
+        white-space: nowrap;
+        font-size: 13px;
+    }
+}
+@media (max-width: 480px) {
+    .td-sidebar {
+        gap: 8px;
+        padding: 10px 12px;
+    }
+    .td-marca {
+        font-size: 1.05rem;
+    }
+    .td-logo {
+        width: 34px;
+        height: 34px;
+    }
+    .td-sidebar .td-logout button {
+        padding: 8px 10px;
+        font-size: 12px;
+    }
+    .td-enlace {
+        padding: 9px 10px;
+        font-size: 12px;
+    }
+}
 
-  .td-marca { margin: 0; }
 
-  .td-perfil,
-  .td-menu-label,
-  .td-sidebar-separador { display: none; }
+.td-mensajes-badge {
+  margin-left: auto;
+  min-width: 21px;
+  height: 21px;
+  padding: 0 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50px;
+  background-color: #b4233c;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+}
 
-  .td-nav {
-    flex-direction: row;
-    order: 3;
-    width: 100%;
-    overflow-x: auto;
-  }
 
-  .td-enlace { width: auto; white-space: nowrap; }
-
-  .td-logout { margin: 0 0 0 auto; padding: 0; }
-
-  .td-sidebar .td-logout button { padding: 8px 14px; }
+/* CONTADOR DE MENSAJES SIN LEER */
+.td-mensajes-contador {
+  margin-left: auto;
+  min-width: 23px;
+  height: 23px;
+  padding: 0 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 20px;
+  background: #e5484d;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  flex-shrink: 0;
+  box-shadow: 0 2px 6px rgba(229, 72, 77, 0.25);
 }

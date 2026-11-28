@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import {MapContainer, TileLayer, Marker, useMapEvents, useMap, CircleMarker, Circle} from "react-leaflet";
 import { useAuth } from "../../context/AuthContext";
+import { iniciarConversacion } from "../../services/mensajesService";
 import {
   obtenerNegociosPublicos,
   obtenerNegocioPublico,
@@ -29,7 +30,6 @@ import "leaflet/dist/leaflet.css";
 import "./InicioUsuario.css";
 import "./foro-estilos.css";
 import L from "leaflet";
-
 
 // Crear marcador personalizado con la fotografía del negocio.
 // Escapar texto para utilizarlo de forma segura en el HTML del marcador.
@@ -211,6 +211,8 @@ const InicioUsuario = () => {
   const [negocioSeleccionado, setNegocioSeleccionado] = useState(null);
   const [cargandoFichaNegocio, setCargandoFichaNegocio] = useState(false);
   const [errorFichaNegocio, setErrorFichaNegocio] = useState("");
+  const [iniciandoConversacion, setIniciandoConversacion] = useState(false);
+  const [errorConversacion, setErrorConversacion] = useState("");
   const [fotografiasNegocio, setFotografiasNegocio] = useState([]);
   const [cargandoGaleriaNegocio, setCargandoGaleriaNegocio] = useState(false);
 
@@ -520,6 +522,34 @@ const manejarVerMasResenas = () => {
     }
 
     setFotografiasSeleccionadas(archivos);
+  };
+
+  const manejarEnviarMensaje = async () => {
+    if (!negocioSeleccionado?.id || iniciandoConversacion) return;
+
+    try {
+      setIniciandoConversacion(true);
+      setErrorConversacion("");
+
+      const respuesta = await iniciarConversacion(negocioSeleccionado.id);
+
+      const conversacionId = respuesta?.data?.id;
+
+      if (!conversacionId) {
+        throw new Error("No se pudo obtener la conversación.");
+      }
+
+      navigate("/mensajes", {
+        state: { conversacionId }
+      });
+    } catch (error) {
+      console.error("Error al iniciar conversación:", error);
+      setErrorConversacion(
+        error.message || "No fue posible iniciar la conversación."
+      );
+    } finally {
+      setIniciandoConversacion(false);
+    }
   };
 
   const quitarFotografia = (indice) => {
@@ -1564,6 +1594,43 @@ const manejarVerMasResenas = () => {
           outline: 3px solid rgba(35, 139, 131, .25);
           outline-offset: 3px;
         }
+
+        .ficha-accion-mensaje {
+  margin: 0 0 20px;
+}
+.ficha-accion-mensaje button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 47px;
+  padding: 12px 18px;
+  border: 0;
+  border-radius: 11px;
+  background: #176b60;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .2s ease, transform .2s ease;
+}
+.ficha-accion-mensaje button:hover:not(:disabled) {
+  background: #238b83;
+  transform: translateY(-1px);
+}
+.ficha-accion-mensaje button:disabled {
+  opacity: .65;
+  cursor: wait;
+}
+.ficha-accion-mensaje button span {
+  font-size: 18px;
+}
+.ficha-accion-mensaje p {
+  margin: 8px 0 0;
+  color: #b42332;
+  font-size: 12px;
+}
       `}</style>
 
       {/* ENCABEZADO */}
@@ -1632,6 +1699,23 @@ const manejarVerMasResenas = () => {
                     </p>
                   )}
                 </header>
+
+                <div className="ficha-accion-mensaje">
+                 <button
+                    type="button"
+                    onClick={manejarEnviarMensaje}
+                    disabled={iniciandoConversacion}
+                  >
+                    <span>✉</span>
+                    {iniciandoConversacion
+                      ? "Abriendo conversación..."
+                      : "Enviar mensaje"}
+                  </button>
+
+                  {errorConversacion && (
+                    <p role="alert">{errorConversacion}</p>
+                  )}
+                </div>
 
                 <section className="ficha-seccion">
                   <h3><span>☎</span> Contacto</h3>

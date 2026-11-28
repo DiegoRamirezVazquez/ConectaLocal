@@ -1,6 +1,6 @@
 
-import { useState } from "react";
-import { NavLink } from "react-router-dom";
+import { useCallback, useEffect, useState } from "react";
+import { NavLink, useLocation } from "react-router-dom";
 import {
   Home,
   MessageCircle,
@@ -13,16 +13,61 @@ import {
 
 import { useAuth } from "../../context/AuthContext";
 import LogoutButton from "../../components/common/LogoutButton";
+import { obtenerConversaciones } from "../../services/mensajesService";
+import { conectarEventosMensajes } from "../../services/tiempoRealService";
 
 import "./UsuarioSidebar.css";
 
 const UsuarioSidebar = () => {
   const { user } = useAuth();
+  const location = useLocation();
+
   const [menuAbierto, setMenuAbierto] = useState(false);
+  const [mensajesNoLeidos, setMensajesNoLeidos] = useState(0);
 
   const inicial = user?.nombre?.charAt(0)?.toUpperCase() || "U";
 
   const cerrarMenu = () => setMenuAbierto(false);
+
+  const cargarNoLeidos = useCallback(async () => {
+    try {
+      const respuesta = await obtenerConversaciones();
+      const conversaciones = respuesta.conversaciones || [];
+
+      const total = conversaciones.reduce(
+        (suma, conversacion) =>
+          suma + Number(conversacion.mensajes_no_leidos || 0),
+        0
+      );
+
+      setMensajesNoLeidos(total);
+    } catch (error) {
+      console.error("Error al consultar mensajes no leídos:", error);
+    }
+  }, []);
+
+  // Consultar al entrar o cambiar de sección.
+  useEffect(() => {
+    cargarNoLeidos();
+  }, [cargarNoLeidos, location.pathname]);
+
+  // Escuchar mensajes nuevos y cambios de lectura.
+  useEffect(() => {
+    const desconectar = conectarEventosMensajes(() => {
+      cargarNoLeidos();
+    });
+
+    const actualizarLecturas = () => {
+      cargarNoLeidos();
+    };
+
+    window.addEventListener("mensajes:leidos", actualizarLecturas);
+
+    return () => {
+      desconectar();
+      window.removeEventListener("mensajes:leidos", actualizarLecturas);
+    };
+  }, [cargarNoLeidos]);
 
   return (
     <>
@@ -93,6 +138,12 @@ const UsuarioSidebar = () => {
           >
             <MessageCircle size={20} />
             <span>Mensajes</span>
+
+            {mensajesNoLeidos > 0 && (
+              <span className="us-mensajes-badge">
+                {mensajesNoLeidos > 99 ? "99+" : mensajesNoLeidos}
+              </span>
+            )}
           </NavLink>
 
           <NavLink

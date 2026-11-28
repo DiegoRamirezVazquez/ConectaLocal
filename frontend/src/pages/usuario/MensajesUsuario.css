@@ -1,0 +1,251 @@
+
+.mensajes-usuario {
+    width: 100%;
+    min-width: 0;
+    padding: 24px;
+    color: #173f47;
+    box-sizing: border-box;
+}
+.mensajes-usuario-cabecera {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+.mensajes-usuario-cabecera span {
+    color: #238b83;
+    font-size: 11px;
+    font-weight: 750;
+    letter-spacing: 1.4px;
+}
+.mensajes-usuario-cabecera h1 {
+    margin: 6px 0 0;
+    color: #173f47;
+    font-size: 30px;
+}
+.mensajes-usuario-cabecera button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 16px;
+    border: 0;
+    border-radius: 9px;
+    background: #176b60;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+}
+.mensajes-usuario-cabecera button:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+.mensajes-usuario-contenedor {
+    display: grid;
+    grid-template-columns: minmax(280px, .85fr) minmax(0, 1.8fr);
+    gap: 16px;
+    min-height: 600px;
+    height: calc(100vh - 190px);
+}
+.mensajes-usuario-lista {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+    border: 1px solid #e1eae8;
+    border-radius: 15px;
+    background: #fff;
+    box-shadow: 0 3px 14px rgba(18, 59, 67, .055);
+}
+.mensajes-usuario-lista-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px;
+    border-bottom: 1px solid #e8efed;
+    background: #fbfdfd;
+}
+.mensajes-usuario-lista-header h2 {
+    margin: 0;
+    font-size: 17px;
+}
+.mensajes-usuario-lista-header span {
+    display: grid;
+    place-items: center;
+    min-width: 27px;
+    height: 27px;
+    padding: 0 7px;
+    border-radius: 20px;
+    background: #e6f3f0;
+    color: #176b60;
+    font-size: 12px;
+    font-weight: 700;
+}
+.mensajes-usuario-items {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 9px;
+    min-height: 0;
+    padding: 12px;
+    overflow-y: auto;
+}
+.mensajes-usuario-item {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #e7eeec;
+    border-radius: 11px;
+    background: #fff;
+    text-align: left;
+    cursor: pointer;
+}
+.mensajes-usuario-item:hover,
+.mensajes-usuario-item.seleccionado {
+    border-color: #238b83;
+    background: #eaf5f2;
+}
+.mensajes-usuario-avatar {
+    display: grid;
+    place-items: center;
+    width: 43px;
+    height: 43px;
+    flex: 0 0 43px;
+    border-radius: 50%;
+    background: #e8f4f1;
+    color: #167c73;
+}
+.mensajes-usuario-info {
+    flex: 1;
+    min-width: 0;
+}
+.mensajes-usuario-superior,
+.mensajes-usuario-inferior {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+.mensajes-usuario-superior strong {
+    overflow: hidden;
+    color: #24454c;
+    font-size: 13px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.mensajes-usuario-superior span {
+    flex-shrink: 0;
+    color: #87969a;
+    font-size: 10px;
+}
+.mensajes-usuario-inferior {
+    margin-top: 6px;
+}
+.mensajes-usuario-inferior p {
+    overflow: hidden;
+    margin: 0;
+    color: #71848a;
+    font-size: 12px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.mensajes-usuario-no-leidos {
+    display: grid;
+    place-items: center;
+    min-width: 21px;
+    height: 21px;
+    padding: 0 5px;
+    border-radius: 50%;
+    background: #238b83;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+}
+.mensajes-usuario-vacio,
+.mensajes-usuario-cargando,
+.mensajes-usuario-sin-conversaciones {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 25px;
+    color: #238b83;
+    text-align: center;
+}
+.mensajes-usuario-vacio {
+    flex: 1;
+}
+.mensajes-usuario-vacio p,
+.mensajes-usuario-vacio small,
+.mensajes-usuario-cargando p,
+.mensajes-usuario-sin-conversaciones p {
+    margin: 0;
+    color: #71848a;
+    font-size: 13px;
+    line-height: 1.5;
+}
+.mensajes-usuario-sin-conversaciones h2 {
+    margin: 4px 0;
+    color: #173f47;
+    font-size: 18px;
+}
+.mensajes-usuario-error {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 13px;
+    margin-bottom: 15px;
+    border: 1px solid #f0c5c5;
+    border-radius: 10px;
+    background: #fff4f4;
+    color: #a12d36;
+}
+.mensajes-usuario-error button {
+    border: 0;
+    background: transparent;
+    color: #176b60;
+    font-weight: 700;
+    cursor: pointer;
+}
+@media (max-width: 850px) {
+    .mensajes-usuario {
+        padding: 18px;
+    }
+    .mensajes-usuario-contenedor {
+        grid-template-columns: 1fr;
+        height: auto;
+        min-height: 0;
+    }
+    .mensajes-usuario-lista {
+        height: 300px;
+    }
+    .mensajes-usuario-contenedor > .mensajes-chat,
+    .mensajes-usuario-contenedor > .mensajes-chat-vacio {
+        height: 60vh;
+        min-height: 420px;
+    }
+}
+@media (max-width: 480px) {
+    .mensajes-usuario {
+        padding: 14px 10px;
+    }
+    .mensajes-usuario-cabecera {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+    .mensajes-usuario-cabecera h1 {
+        font-size: 26px;
+    }
+    .mensajes-usuario-cabecera button {
+        width: 100%;
+        min-height: 43px;
+    }
+    .mensajes-usuario-lista {
+        height: 270px;
+    }
+}

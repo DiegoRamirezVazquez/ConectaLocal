@@ -1,4 +1,3 @@
-
 import { Navigate, Route, Routes } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 
@@ -15,6 +14,8 @@ import DetalleSolicitud from '../pages/administrador/DetalleSolicitud';
 import InicioUsuario from '../pages/usuario/InicioUsuario';
 import UsuarioLayout from '../components/usuario/UsuarioLayout';
 import Recomendaciones from '../pages/usuario/Recomendaciones';
+import MensajesTrabajador from '../pages/trabajador/MensajesTrabajador';
+import MensajesUsuario from '../pages/usuario/MensajesUsuario';
 
 const getHomePath = (user) => {
     switch (user?.rol) {
@@ -99,7 +100,7 @@ const AppRoutes = () => {
 
                 <Route
                     path="mensajes"
-                    element={<h1>Mensajes - Próximamente</h1>}
+                    element={<MensajesUsuario />}
                 />
 
                 <Route
@@ -138,6 +139,15 @@ const AppRoutes = () => {
                 element={
                     <ProtectedRoute allowedRoles={['trabajador']}>
                         <GaleriaNegocio />
+                    </ProtectedRoute>
+                }
+            />
+
+            <Route
+                path="/trabajador/mensajes"
+                element={
+                    <ProtectedRoute allowedRoles={['trabajador']}>
+                        <MensajesTrabajador />
                     </ProtectedRoute>
                 }
             />

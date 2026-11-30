@@ -131,14 +131,20 @@ const register = async (req, res) => {
             }
 
             if (
-                error.status === 429 ||
-                errorCode === 'over_request_rate_limit'
-            ) {
-                return res.status(429).json({
-                    codigo: 'DEMASIADAS_SOLICITUDES',
-                    mensaje: 'Demasiados intentos. Intenta más tarde.'
-                });
-            }
+    error.status === 429 ||
+    errorCode === 'over_request_rate_limit'
+) {
+    console.error('RATE LIMIT SUPABASE REGISTER:', {
+        status: error.status,
+        code: error.code,
+        message: error.message
+    });
+
+    return res.status(429).json({
+        codigo: 'DEMASIADAS_SOLICITUDES',
+        mensaje: 'Demasiados intentos. Intenta más tarde.'
+    });
+}
 
             console.error('Error de registro en Supabase:', error.message);
 
@@ -227,15 +233,21 @@ const login = async (req, res) => {
                 });
             }
 
-            if (
-                authError.status === 429 ||
-                errorCode === 'over_request_rate_limit'
-            ) {
-                return res.status(429).json({
-                    success: false,
-                    message: 'Demasiados intentos. Intenta nuevamente más tarde.'
-                });
-            }
+           if (
+    error.status === 429 ||
+    errorCode === 'over_request_rate_limit'
+) {
+    console.error('RATE LIMIT SUPABASE REGISTER:', {
+        status: error.status,
+        code: error.code,
+        message: error.message
+    });
+
+    return res.status(429).json({
+        codigo: 'DEMASIADAS_SOLICITUDES',
+        mensaje: 'Demasiados intentos. Intenta más tarde.'
+    });
+}
 
             if (
                 errorCode === 'invalid_credentials' ||

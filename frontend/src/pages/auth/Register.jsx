@@ -1,9 +1,10 @@
-import { useState } from "react";
+
+import { useState, useRef } from "react";
 import { Link } from "react-router-dom";
 import { Eye, EyeOff, MapPin } from "lucide-react";
 import { registerRequest } from "../../services/authService";
 import CarruselComunidad from "../../components/CarruselComunidad/CarruselComunidad";
-import "./Login.css"; // comparte la base visual con el login
+import "./Login.css";
 import "./Register.css";
 
 const FORM_INICIAL = {
@@ -23,6 +24,9 @@ const Register = () => {
   const [error, setError] = useState("");
   const [success, setSuccess] = useState(null);
 
+  // Evita solicitudes duplicadas por doble clic.
+  const solicitudEnCurso = useRef(false);
+
   const handleChange = (e) => {
     const { name, value } = e.target;
     setForm((prev) => ({ ...prev, [name]: value }));
@@ -30,6 +34,10 @@ const Register = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+
+    // Bloquea cualquier segundo envío mientras haya una solicitud activa.
+    if (solicitudEnCurso.current) return;
+
     setError("");
     setSuccess(null);
 
@@ -43,12 +51,13 @@ const Register = () => {
       return;
     }
 
+    solicitudEnCurso.current = true;
     setLoading(true);
 
     try {
       const response = await registerRequest({
         nombre: form.nombre,
-        email: form.email,
+        email: form.email.trim(),
         telefono: form.telefono,
         password: form.password,
         rol: form.rol
@@ -56,22 +65,30 @@ const Register = () => {
 
       setSuccess(response);
       setForm(FORM_INICIAL);
+      setShowPassword(false);
+      setShowConfirmPassword(false);
     } catch (err) {
-      setError(err.message);
+      setError(
+        err.message || "No fue posible crear la cuenta. Inténtalo nuevamente."
+      );
     } finally {
+      solicitudEnCurso.current = false;
       setLoading(false);
     }
   };
 
   return (
     <main className="cl-login">
-      {/* cl-tarjeta-registro invierte el orden: formulario a la izquierda, carrusel a la derecha */}
       <div className="cl-tarjeta cl-tarjeta-registro">
+
         {/* Panel izquierdo: formulario */}
         <section className="cl-form-lado">
           <div className="cl-form-caja cl-form-caja-registro">
+
             <div className="cl-marca cl-marca-movil">
-              <span className="cl-logo"><MapPin size={20} fill="currentColor" /></span>
+              <span className="cl-logo">
+                <MapPin size={20} fill="currentColor" />
+              </span>
               <span>ConectaLocal</span>
             </div>
 
@@ -95,7 +112,9 @@ const Register = () => {
               <>
                 <header className="cl-encabezado">
                   <h1>¡Únete a ConectaLocal!</h1>
-                  <p>Crea tu cuenta y comienza a conectar con tu comunidad.</p>
+                  <p>
+                    Crea tu cuenta y comienza a conectar con tu comunidad.
+                  </p>
                 </header>
 
                 {error && (
@@ -118,6 +137,7 @@ const Register = () => {
                       minLength={2}
                       maxLength={100}
                       required
+                      disabled={loading}
                     />
                   </div>
 
@@ -132,14 +152,13 @@ const Register = () => {
                       onChange={handleChange}
                       autoComplete="email"
                       required
+                      disabled={loading}
                     />
                   </div>
 
                   <div className="cl-fila">
                     <div className="cl-campo">
-                      <label htmlFor="telefono">
-                        Teléfono
-                      </label>
+                      <label htmlFor="telefono">Teléfono</label>
                       <input
                         id="telefono"
                         name="telefono"
@@ -147,6 +166,7 @@ const Register = () => {
                         value={form.telefono}
                         onChange={handleChange}
                         autoComplete="tel"
+                        disabled={loading}
                       />
                     </div>
 
@@ -158,15 +178,19 @@ const Register = () => {
                         value={form.rol}
                         onChange={handleChange}
                         required
+                        disabled={loading}
                       >
                         <option value="usuario">Usuario</option>
-                        <option value="trabajador">Trabajador / Negocio</option>
+                        <option value="trabajador">
+                          Trabajador / Negocio
+                        </option>
                       </select>
                     </div>
                   </div>
 
                   <div className="cl-campo">
                     <label htmlFor="password">Contraseña</label>
+
                     <div className="cl-password">
                       <input
                         id="password"
@@ -179,20 +203,32 @@ const Register = () => {
                         minLength={8}
                         maxLength={72}
                         required
+                        disabled={loading}
                       />
+
                       <button
                         type="button"
                         className="cl-ojo"
-                        onClick={() => setShowPassword(!showPassword)}
-                        aria-label={showPassword ? "Ocultar contraseña" : "Mostrar contraseña"}
+                        onClick={() => setShowPassword((prev) => !prev)}
+                        aria-label={
+                          showPassword
+                            ? "Ocultar contraseña"
+                            : "Mostrar contraseña"
+                        }
+                        disabled={loading}
                       >
-                        {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
+                        {showPassword
+                          ? <EyeOff size={20} />
+                          : <Eye size={20} />}
                       </button>
                     </div>
                   </div>
 
                   <div className="cl-campo">
-                    <label htmlFor="confirmarPassword">Confirmar contraseña</label>
+                    <label htmlFor="confirmarPassword">
+                      Confirmar contraseña
+                    </label>
+
                     <div className="cl-password">
                       <input
                         id="confirmarPassword"
@@ -203,29 +239,41 @@ const Register = () => {
                         onChange={handleChange}
                         autoComplete="new-password"
                         required
+                        disabled={loading}
                       />
+
                       <button
                         type="button"
                         className="cl-ojo"
-                        onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+                        onClick={() =>
+                          setShowConfirmPassword((prev) => !prev)
+                        }
                         aria-label={
                           showConfirmPassword
                             ? "Ocultar confirmación de contraseña"
                             : "Mostrar confirmación de contraseña"
                         }
+                        disabled={loading}
                       >
-                        {showConfirmPassword ? <EyeOff size={20} /> : <Eye size={20} />}
+                        {showConfirmPassword
+                          ? <EyeOff size={20} />
+                          : <Eye size={20} />}
                       </button>
                     </div>
                   </div>
 
-                  <button type="submit" className="cl-boton" disabled={loading}>
+                  <button
+                    type="submit"
+                    className="cl-boton"
+                    disabled={loading}
+                  >
                     {loading ? "Creando cuenta..." : "Crear cuenta"}
                   </button>
                 </form>
 
                 <p className="cl-pie">
-                  ¿Ya tienes una cuenta? <Link to="/login">Inicia sesión</Link>
+                  ¿Ya tienes una cuenta?{" "}
+                  <Link to="/login">Inicia sesión</Link>
                 </p>
               </>
             )}
@@ -235,14 +283,19 @@ const Register = () => {
         {/* Panel derecho: carrusel */}
         <aside className="cl-panel">
           <div className="cl-marca cl-marca-claro">
-            <span className="cl-logo"><MapPin size={20} fill="currentColor" /></span>
+            <span className="cl-logo">
+              <MapPin size={20} fill="currentColor" />
+            </span>
             <span>ConectaLocal</span>
           </div>
 
           <CarruselComunidad />
 
-          <p className="cl-panel-pie">Conecta con lo mejor de tu comunidad.</p>
+          <p className="cl-panel-pie">
+            Conecta con lo mejor de tu comunidad.
+          </p>
         </aside>
+
       </div>
     </main>
   );

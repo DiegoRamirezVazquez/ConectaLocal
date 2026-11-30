@@ -139,13 +139,33 @@ export const enviarSolicitud = async (endpoint, opciones = {}) => {
         return await procesarRespuesta(response);
 
     } catch (error) {
+        // Conservar los errores HTTP enviados por el backend.
         if (error.status) {
             throw error;
         }
 
+        // Detectar problemas reales de conexión.
+        const mensajeOriginal = error.message?.toLowerCase() || '';
+
+        const esErrorConexion =
+            error instanceof TypeError ||
+            mensajeOriginal.includes('failed to fetch') ||
+            mensajeOriginal.includes('networkerror') ||
+            mensajeOriginal.includes('load failed') ||
+            mensajeOriginal.includes('fetch failed');
+
+        if (esErrorConexion) {
+            const errorConexion = new Error(
+                'No pudimos conectar con el servidor. Verifica tu conexión a internet e inténtalo nuevamente.'
+            );
+
+            errorConexion.codigo = 'ERROR_CONEXION';
+
+            throw errorConexion;
+        }
+
         throw new Error(
-            error.message ||
-            'No se pudo conectar con el servidor. Verifica tu conexión.'
+            'Ocurrió un problema inesperado. Inténtalo nuevamente.'
         );
     }
 };

@@ -1,4 +1,3 @@
-
 import {
     createContext,
     useContext,
@@ -16,7 +15,12 @@ const AuthContext = createContext(null);
 
 export const AuthProvider = ({ children }) => {
     const [user, setUser] = useState(null);
+
+    // Solo controla la recuperación inicial de la sesión.
     const [loading, setLoading] = useState(true);
+
+    // Controla exclusivamente el inicio de sesión.
+    const [loginLoading, setLoginLoading] = useState(false);
 
     // Recuperar la sesión al cargar la aplicación.
     useEffect(() => {
@@ -37,16 +41,18 @@ export const AuthProvider = ({ children }) => {
 
     // INICIAR SESIÓN.
     const login = async (email, password) => {
-        setLoading(true);
+        setLoginLoading(true);
 
         try {
             const data = await loginRequest(email, password);
+
             setUser(data.perfil);
+
             return {
                 perfil: data.perfil
             };
         } finally {
-            setLoading(false);
+            setLoginLoading(false);
         }
     };
 
@@ -65,6 +71,7 @@ export const AuthProvider = ({ children }) => {
                 session: user ? { perfil: user } : null,
                 user,
                 loading,
+                loginLoading,
                 isAuthenticated: Boolean(user),
                 login,
                 logout

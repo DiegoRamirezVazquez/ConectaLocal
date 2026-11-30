@@ -79,16 +79,8 @@ const Register = () => {
               <>
                 <header className="cl-encabezado">
                   <h1>¡Tu registro está listo!</h1>
-                  <p>{success.mensaje}</p>
+                  <p>Tu cuenta ha sido creada correctamente.</p>
                 </header>
-
-                {success.solicitudTrabajador === "pendiente" && (
-                  <div className="cl-exito">
-                    Tu solicitud para ser trabajador está pendiente de revisión
-                    por un administrador. Mientras tanto, tu cuenta tendrá
-                    acceso como usuario.
-                  </div>
-                )}
 
                 <p className="cl-nota">
                   Revisa tu bandeja de entrada y confirma tu correo electrónico
@@ -172,13 +164,6 @@ const Register = () => {
                       </select>
                     </div>
                   </div>
-
-                  {form.rol === "trabajador" && (
-                    <p className="cl-ayuda">
-                      Tu solicitud será revisada por un administrador antes de
-                      activar las funciones de trabajador.
-                    </p>
-                  )}
 
                   <div className="cl-campo">
                     <label htmlFor="password">Contraseña</label>

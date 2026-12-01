@@ -200,17 +200,40 @@
 
 @media (max-width: 900px) {
   .us-mobile-header {
-    position: sticky;
+    position: fixed;
     top: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: flex-start;
+    gap: 14px;
     height: 68px;
     box-sizing: border-box;
-    padding: 0 18px;
+    padding: 0 16px;
     background: var(--cl-teal);
     color: #fff;
-    z-index: 1100;
+    z-index: 2000;
+  }
+
+  .usuario-layout {
+    padding-top: 68px;
+    box-sizing: border-box;
+  }
+  .us-sidebar {
+    top: 68px;
+  }
+
+  .us-overlay {
+    inset: 68px 0 0;
+  }
+
+  .usuario-contenido {
+    width: 100%;
+    min-height: calc(100vh - 68px);
+    padding: 18px;
+    box-sizing: border-box;
   }
 
   .us-mobile-header .us-marca {
@@ -289,6 +312,7 @@
     background: rgba(0, 0, 0, 0.4);
     z-index: 1150;
   }
+
 }
 
 

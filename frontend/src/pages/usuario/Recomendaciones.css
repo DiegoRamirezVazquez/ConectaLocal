@@ -628,3 +628,196 @@
         width: 100%;
     }
 }
+
+
+/* =====================================
+   AJUSTES RESPONSIVOS DE RESEÑAS
+   Escritorio: 3 columnas
+   Tablet: 2 columnas
+   Celular: 1 columna
+===================================== */
+
+/* Evita que el contenido genere desbordamiento horizontal */
+.recomendaciones-pagina,
+.recomendaciones-cuadricula,
+.recomendaciones-tarjeta-muro {
+  box-sizing: border-box;
+}
+
+.recomendaciones-cuadricula {
+  grid-auto-rows: auto;
+  align-items: stretch;
+}
+
+.recomendaciones-tarjeta-muro {
+  min-width: 0;
+}
+
+@media (max-width: 850px) {
+  .recomendaciones-cuadricula {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto;
+    gap: 12px;
+  }
+
+  .recomendaciones-tarjeta-muro {
+    height: 170px;
+    min-height: 170px;
+    padding: 11px;
+  }
+
+  .recomendaciones-negocio-resena strong {
+    font-size: 11px;
+  }
+
+  .recomendaciones-negocio-resena small {
+    font-size: 10px;
+  }
+
+  .recomendaciones-cliente {
+    font-size: 10px;
+  }
+
+  .recomendaciones-estrellas {
+    font-size: 12px;
+    letter-spacing: 0;
+  }
+
+  .recomendaciones-tarjeta-muro .recomendaciones-comentario {
+    font-size: 11px;
+    line-height: 1.4;
+  }
+
+  .recomendaciones-fecha {
+    font-size: 9px;
+  }
+}
+
+@media (max-width: 600px) {
+  .recomendaciones-pagina {
+    padding: 12px 10px;
+  }
+
+  .recomendaciones-cuadricula {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    gap: 12px;
+  }
+
+  .recomendaciones-tarjeta-muro {
+    height: auto;
+    min-height: 168px;
+    padding: 12px;
+  }
+
+  .recomendaciones-negocio-resena {
+    gap: 10px;
+    padding-bottom: 9px;
+  }
+
+  .recomendaciones-negocio-resena img,
+  .recomendaciones-negocio-icono {
+    width: 42px;
+    height: 42px;
+  }
+
+  .recomendaciones-negocio-resena strong {
+    font-size: 13px;
+  }
+
+  .recomendaciones-negocio-resena small {
+    font-size: 11px;
+  }
+
+  .recomendaciones-tarjeta-muro .recomendaciones-tarjeta-encabezado {
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+  }
+
+  .recomendaciones-cliente {
+    font-size: 12px;
+  }
+
+  .recomendaciones-estrellas {
+    font-size: 13px;
+    letter-spacing: 1px;
+  }
+
+  .recomendaciones-tarjeta-muro .recomendaciones-comentario {
+    margin: 9px 0 7px;
+    font-size: 12px;
+    line-height: 1.5;
+    -webkit-line-clamp: 4;
+  }
+
+  .recomendaciones-tarjeta-muro .recomendaciones-fecha {
+    margin-top: 5px;
+    padding-right: 30px;
+    font-size: 10px;
+  }
+
+  .recomendaciones-acciones-reporte {
+    right: 7px;
+    bottom: 5px;
+  }
+
+  .recomendaciones-encabezado {
+    align-items: flex-start;
+    padding: 14px;
+  }
+
+  .recomendaciones-encabezado img {
+    width: 64px;
+    height: 64px;
+  }
+
+  .recomendaciones-encabezado h1 {
+    font-size: 20px;
+    overflow-wrap: anywhere;
+  }
+
+  .recomendaciones-resumen {
+    gap: 10px;
+  }
+
+  .recomendaciones-promedio,
+  .recomendaciones-total {
+    padding: 13px;
+  }
+
+  .recomendaciones-lista .recomendaciones-tarjeta {
+    padding: 14px;
+  }
+
+  .recomendaciones-lista .recomendaciones-tarjeta-encabezado {
+    flex-wrap: wrap;
+  }
+
+  .recomendaciones-lista .recomendaciones-estrellas {
+    margin-left: 54px;
+  }
+
+  .reporte-modal-fondo {
+    padding: 12px;
+  }
+
+  .reporte-modal {
+    width: 100%;
+    max-height: calc(100dvh - 24px);
+    padding: 18px;
+    box-sizing: border-box;
+  }
+}
+
+/* En pantallas muy estrechas, evita que las estrellas desplacen el texto */
+@media (max-width: 360px) {
+  .recomendaciones-tarjeta-muro .recomendaciones-tarjeta-encabezado {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .recomendaciones-estrellas {
+    white-space: normal;
+  }
+}

@@ -218,3 +218,17 @@ export const enviarFormularioRequest = (endpoint, formData) =>
         method: 'POST',
         body: formData
     });
+
+// ACTUALIZAR INFORMACIÓN PERSONAL
+export const actualizarPerfilRequest = (datos) =>
+    enviarSolicitud('/auth/perfil', {
+        method: 'PUT',
+        body: JSON.stringify(datos)
+    });
+
+// CAMBIAR CONTRASEÑA
+export const cambiarPasswordRequest = (datos) =>
+    enviarSolicitud('/auth/password', {
+        method: 'PUT',
+        body: JSON.stringify(datos)
+    });

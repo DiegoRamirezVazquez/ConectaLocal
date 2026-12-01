@@ -1,4 +1,3 @@
-
 import { useEffect, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import {
@@ -328,15 +327,6 @@ const Recomendaciones = () => {
         esMuroGeneral ? "muro-general" : "muro-negocio"
       }`}
     >
-      {/* REGRESAR */}
-      <button
-        type="button"
-        className="recomendaciones-volver"
-        onClick={() => navigate("/inicio")}
-      >
-        ← Volver a Inicio
-      </button>
-
       {/* ENCABEZADO: SOLO PARA UN NEGOCIO ESPECÍFICO */}
       {!esMuroGeneral && (
         <>

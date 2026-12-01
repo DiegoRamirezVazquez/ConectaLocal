@@ -8,8 +8,10 @@ import {
 import {
     loginRequest,
     getCurrentUserRequest,
-    logoutRequest
+    logoutRequest,
+    actualizarPerfilRequest
 } from '../services/authService';
+
 
 const AuthContext = createContext(null);
 
@@ -60,9 +62,21 @@ export const AuthProvider = ({ children }) => {
     const logout = async () => {
         try {
             await logoutRequest();
+        } catch (error) {
+            console.warn(
+                "La sesión del servidor ya no estaba activa:",
+                error.message
+            );
         } finally {
+            // Limpiar siempre el estado local.
             setUser(null);
         }
+    };
+
+    const actualizarPerfil = async (datos) => {
+    const respuesta = await actualizarPerfilRequest(datos);
+        setUser(respuesta.perfil);
+        return respuesta;
     };
 
     return (
@@ -74,7 +88,8 @@ export const AuthProvider = ({ children }) => {
                 loginLoading,
                 isAuthenticated: Boolean(user),
                 login,
-                logout
+                logout,
+                actualizarPerfil
             }}
         >
             {children}

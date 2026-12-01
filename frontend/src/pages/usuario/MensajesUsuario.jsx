@@ -6,8 +6,8 @@ import { obtenerConversaciones } from '../../services/mensajesService';
 import { conectarEventosMensajes } from '../../services/tiempoRealService';
 import ListaConversacionesUsuario from '../../components/mensajeria/ListaConversacionesUsuario';
 import Chat from '../../components/mensajeria/Chat';
-import './MensajesUsuario.css';
-import '../trabajador/MensajesTrabajador.css';
+import "./MensajesUsuario.css";
+import "../trabajador/MensajesTrabajador.css";
 
 const MensajesUsuario = () => {
     const location = useLocation();
@@ -93,15 +93,6 @@ const MensajesUsuario = () => {
                     <span>CONECTALOCAL</span>
                     <h1>Mis mensajes</h1>
                 </div>
-
-                <button
-                    type="button"
-                    onClick={cargarConversaciones}
-                    disabled={cargando}
-                >
-                    <RefreshCw size={17} />
-                    Actualizar
-                </button>
             </header>
 
             {error && (

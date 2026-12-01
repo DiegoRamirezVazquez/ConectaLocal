@@ -1,4 +1,3 @@
-
 import { useCallback, useEffect, useState } from "react";
 import { NavLink, useLocation } from "react-router-dom";
 import {
@@ -46,12 +45,10 @@ const UsuarioSidebar = () => {
     }
   }, []);
 
-  // Consultar al entrar o cambiar de sección.
   useEffect(() => {
     cargarNoLeidos();
   }, [cargarNoLeidos, location.pathname]);
 
-  // Escuchar mensajes nuevos y cambios de lectura.
   useEffect(() => {
     const desconectar = conectarEventosMensajes(() => {
       cargarNoLeidos();
@@ -72,29 +69,26 @@ const UsuarioSidebar = () => {
   return (
     <>
       <header className="us-mobile-header">
-        <div className="us-marca">
-          <span className="us-logo">
-            <MapPin size={23} fill="currentColor" />
-          </span>
-          <span>ConectaLocal</span>
-        </div>
-
         <button
-          type="button"
-          className="us-menu-toggle"
-          onClick={() => setMenuAbierto(!menuAbierto)}
-          aria-label={menuAbierto ? "Cerrar menú" : "Abrir menú"}
-          aria-expanded={menuAbierto}
+            type="button"
+            className="us-menu-toggle"
+            onClick={() => setMenuAbierto(!menuAbierto)}
+            aria-label={menuAbierto ? "Cerrar menú" : "Abrir menú"}
+            aria-expanded={menuAbierto}
         >
-          {menuAbierto ? <X size={25} /> : <Menu size={25} />}
+            {menuAbierto ? <X size={25} /> : <Menu size={25} />}
         </button>
-      </header>
+
+        <div className="us-marca">
+            <span className="us-logo">
+            <MapPin size={23} fill="currentColor" />
+            </span>
+            <span>ConectaLocal</span>
+        </div>
+        </header>
 
       {menuAbierto && (
-        <div
-          className="us-overlay"
-          onClick={cerrarMenu}
-        />
+        <div className="us-overlay" onClick={cerrarMenu} />
       )}
 
       <aside className={`us-sidebar ${menuAbierto ? "us-abierto" : ""}`}>
@@ -107,7 +101,6 @@ const UsuarioSidebar = () => {
 
         <div className="us-perfil">
           <span className="us-avatar">{inicial}</span>
-
           <div>
             <strong>{user?.nombre || "Usuario"}</strong>
             <span>Comunidad ConectaLocal</span>

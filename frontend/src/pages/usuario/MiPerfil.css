@@ -1,0 +1,249 @@
+
+.mp-contenedor {
+    width: 100%;
+    max-width: 1500px;
+    margin: 0 auto;
+    color: var(--cl-tinta);
+    font-family: var(--cl-fuente-texto);
+}
+
+.mp-encabezado {
+    margin-bottom: 30px;
+}
+
+.mp-encabezado h1 {
+    margin: 0 0 6px;
+    font-family: var(--cl-fuente-titulo);
+    font-size: 36px;
+    color: #111c1e;
+}
+
+.mp-encabezado p {
+    margin: 0;
+    color: var(--cl-suave);
+    font-size: 17px;
+}
+
+.mp-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(340px, 0.9fr);
+    align-items: start;
+    gap: 26px;
+}
+
+.mp-tarjeta {
+    min-width: 0;
+    padding: 26px;
+    background: var(--cl-blanco);
+    border: 1px solid var(--cl-borde);
+    border-radius: var(--cl-radio-grande);
+    box-shadow: 0 3px 12px rgba(18, 38, 42, 0.06);
+}
+
+.mp-titulo-tarjeta {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 25px;
+    color: var(--cl-teal);
+}
+
+.mp-titulo-tarjeta > svg {
+    flex-shrink: 0;
+}
+
+.mp-titulo-tarjeta h2 {
+    margin: 0 0 4px;
+    font-family: var(--cl-fuente-titulo);
+    font-size: 25px;
+    color: var(--cl-teal);
+}
+
+.mp-titulo-tarjeta p {
+    margin: 0;
+    color: var(--cl-suave);
+    font-size: 15px;
+    line-height: 1.4;
+}
+
+.mp-campo {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-bottom: 17px;
+}
+
+.mp-campo label {
+    color: var(--cl-tinta);
+    font-weight: 600;
+    font-size: 15px;
+}
+
+.mp-campo input,
+.mp-campo textarea {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 12px 14px;
+    border: 1px solid #cbd6d9;
+    border-radius: 10px;
+    background: #fff;
+    color: var(--cl-tinta);
+    font: inherit;
+    font-size: 15px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.mp-campo input {
+    min-height: 46px;
+}
+
+.mp-campo textarea {
+    resize: vertical;
+    min-height: 105px;
+}
+
+.mp-campo input:focus,
+.mp-campo textarea:focus {
+    border-color: var(--cl-teal);
+    box-shadow: var(--cl-anillo);
+}
+
+.mp-campo input:disabled {
+    background: #edf0f1;
+    color: #687477;
+    cursor: not-allowed;
+}
+
+.mp-campo small {
+    color: #718083;
+    font-size: 12px;
+}
+
+.mp-acciones {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.mp-btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 9px;
+    min-height: 46px;
+    padding: 11px 20px;
+    border: 1px solid var(--cl-teal);
+    border-radius: 10px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.mp-btn:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.mp-btn-principal {
+    background: var(--cl-teal);
+    color: white;
+}
+
+.mp-btn-principal:hover:not(:disabled) {
+    background: var(--cl-teal-oscuro);
+    transform: translateY(-1px);
+}
+
+.mp-btn-secundario {
+    background: white;
+    color: var(--cl-teal);
+}
+
+.mp-btn-secundario:hover:not(:disabled) {
+    background: var(--cl-teal-claro);
+}
+
+.mp-password-input {
+    display: flex;
+    align-items: center;
+    border: 1px solid #cbd6d9;
+    border-radius: 10px;
+    background: white;
+    overflow: hidden;
+}
+
+.mp-password-input:focus-within {
+    border-color: var(--cl-teal);
+    box-shadow: var(--cl-anillo);
+}
+
+.mp-password-input input {
+    flex: 1;
+    border: 0;
+    box-shadow: none !important;
+}
+
+.mp-password-input button {
+    display: grid;
+    place-items: center;
+    width: 45px;
+    height: 44px;
+    border: 0;
+    background: transparent;
+    color: var(--cl-suave);
+    cursor: pointer;
+}
+
+.mp-alerta {
+    padding: 12px 14px;
+    border-radius: 9px;
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+.mp-exito {
+    color: var(--cl-verde);
+    background: var(--cl-verde-bg);
+}
+
+.mp-error {
+    color: var(--cl-rojo);
+    background: var(--cl-rojo-bg);
+}
+
+@media (max-width: 1050px) {
+    .mp-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .mp-encabezado h1 {
+        font-size: 29px;
+    }
+
+    .mp-tarjeta {
+        padding: 19px;
+    }
+
+    .mp-titulo-tarjeta {
+        gap: 12px;
+    }
+
+    .mp-titulo-tarjeta h2 {
+        font-size: 21px;
+    }
+
+    .mp-acciones {
+        flex-direction: column-reverse;
+    }
+
+    .mp-btn {
+        width: 100%;
+    }
+}

@@ -476,11 +476,200 @@ const logout = async (req, res) => {
 };
 
 
+// ACTUALIZAR INFORMACIÓN PERSONAL DEL PERFIL
+const actualizarPerfil = async (req, res) => {
+    try {
+        const { nombre, telefono, avatarUrl, biografia } = req.body;
+
+        // Solo se aceptan estos cuatro campos.
+        if (
+            typeof nombre !== 'string' ||
+            (telefono !== null && telefono !== undefined && typeof telefono !== 'string') ||
+            (avatarUrl !== null && avatarUrl !== undefined && typeof avatarUrl !== 'string') ||
+            (biografia !== null && biografia !== undefined && typeof biografia !== 'string')
+        ) {
+            return res.status(400).json({
+                codigo: 'DATOS_INVALIDOS',
+                mensaje: 'Verifica la información ingresada.'
+            });
+        }
+
+        const nombreLimpio = nombre.trim();
+        const telefonoLimpio = telefono?.trim() || null;
+        const avatarLimpio = avatarUrl?.trim() || null;
+        const biografiaLimpia = biografia?.trim() || null;
+
+        if (nombreLimpio.length < 2 || nombreLimpio.length > 100) {
+            return res.status(400).json({
+                codigo: 'NOMBRE_INVALIDO',
+                mensaje: 'El nombre debe tener entre 2 y 100 caracteres.'
+            });
+        }
+
+        if (
+            telefonoLimpio &&
+            !/^[0-9+\-\s]{7,20}$/.test(telefonoLimpio)
+        ) {
+            return res.status(400).json({
+                codigo: 'TELEFONO_INVALIDO',
+                mensaje: 'El teléfono no tiene un formato válido.'
+            });
+        }
+
+        if (avatarLimpio) {
+            try {
+                const url = new URL(avatarLimpio);
+
+                if (!['http:', 'https:'].includes(url.protocol)) {
+                    throw new Error('Protocolo no permitido');
+                }
+            } catch {
+                return res.status(400).json({
+                    codigo: 'AVATAR_INVALIDO',
+                    mensaje: 'Ingresa una URL válida para el avatar.'
+                });
+            }
+        }
+
+        const { data: perfil, error } = await supabaseAdmin
+            .from('perfiles')
+            .update({
+                nombre: nombreLimpio,
+                telefono: telefonoLimpio,
+                avatar_url: avatarLimpio,
+                biografia: biografiaLimpia
+            })
+            .eq('id', req.usuario.id)
+            .select(`
+                id,
+                nombre,
+                email,
+                rol,
+                telefono,
+                avatar_url,
+                biografia,
+                creado_en
+            `)
+            .single();
+
+        if (error || !perfil) {
+            console.error('Error al actualizar perfil:', error?.message);
+
+            return res.status(500).json({
+                codigo: 'ERROR_ACTUALIZAR_PERFIL',
+                mensaje: 'No fue posible actualizar tu perfil.'
+            });
+        }
+
+        return res.status(200).json({
+            success: true,
+            mensaje: 'Tu perfil se actualizó correctamente.',
+            perfil: {
+                id: perfil.id,
+                nombre: perfil.nombre,
+                email: perfil.email,
+                rol: perfil.rol,
+                telefono: perfil.telefono,
+                avatarUrl: perfil.avatar_url,
+                biografia: perfil.biografia,
+                creadoEn: perfil.creado_en
+            }
+        });
+
+    } catch (error) {
+        console.error('Error al actualizar perfil:', error.message);
+
+        return res.status(500).json({
+            mensaje: 'Error interno del servidor.'
+        });
+    }
+};
+
+
+// CAMBIAR CONTRASEÑA
+const cambiarPassword = async (req, res) => {
+    try {
+        const { passwordActual, passwordNueva } = req.body;
+
+        if (
+            typeof passwordActual !== 'string' ||
+            typeof passwordNueva !== 'string' ||
+            !passwordActual ||
+            !passwordNueva
+        ) {
+            return res.status(400).json({
+                codigo: 'DATOS_INVALIDOS',
+                mensaje: 'Debes completar todos los campos.'
+            });
+        }
+
+        if (passwordNueva.length < 8 || passwordNueva.length > 72) {
+            return res.status(400).json({
+                codigo: 'PASSWORD_INVALIDO',
+                mensaje: 'La nueva contraseña debe tener entre 8 y 72 caracteres.'
+            });
+        }
+
+        if (passwordActual === passwordNueva) {
+            return res.status(400).json({
+                codigo: 'PASSWORD_IGUAL',
+                mensaje: 'La nueva contraseña debe ser diferente a la actual.'
+            });
+        }
+
+        // Verificar la contraseña actual con Supabase Auth.
+        const authClient = crearClienteAuth();
+
+        const { error: errorLogin } =
+            await authClient.auth.signInWithPassword({
+                email: req.usuario.email,
+                password: passwordActual
+            });
+
+        if (errorLogin) {
+            return res.status(401).json({
+                codigo: 'PASSWORD_ACTUAL_INCORRECTA',
+                mensaje: 'La contraseña actual es incorrecta.'
+            });
+        }
+
+        // Actualizar la contraseña de la cuenta autenticada.
+        const { error: errorCambio } =
+            await supabaseAdmin.auth.admin.updateUserById(
+                req.usuario.id,
+                { password: passwordNueva }
+            );
+
+        if (errorCambio) {
+            console.error('Error al cambiar contraseña:', errorCambio.message);
+
+            return res.status(500).json({
+                codigo: 'ERROR_CAMBIAR_PASSWORD',
+                mensaje: 'No fue posible actualizar la contraseña.'
+            });
+        }
+
+        return res.status(200).json({
+            success: true,
+            mensaje: 'Tu contraseña se actualizó correctamente.'
+        });
+
+    } catch (error) {
+        console.error('Error al cambiar contraseña:', error.message);
+
+        return res.status(500).json({
+            mensaje: 'Error interno del servidor.'
+        });
+    }
+};
+
 
 module.exports = {
     register,
     login,
     me,
     logout,
-    obtenerTokenCSRF
+    obtenerTokenCSRF,
+    actualizarPerfil,
+    cambiarPassword
 };

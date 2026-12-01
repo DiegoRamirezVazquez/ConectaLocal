@@ -16,6 +16,7 @@ import UsuarioLayout from '../components/usuario/UsuarioLayout';
 import Recomendaciones from '../pages/usuario/Recomendaciones';
 import MensajesTrabajador from '../pages/trabajador/MensajesTrabajador';
 import MensajesUsuario from '../pages/usuario/MensajesUsuario';
+import MiPerfil from '../pages/usuario/MiPerfil';
 
 const getHomePath = (user) => {
     switch (user?.rol) {
@@ -110,7 +111,7 @@ const AppRoutes = () => {
 
                 <Route
                     path="perfil"
-                    element={<h1>Mi perfil - Próximamente</h1>}
+                    element={<MiPerfil />}
                 />
             </Route>
 

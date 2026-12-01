@@ -1,712 +1,893 @@
 @import "../../styles/tema.css";
 
-
+/* =========================================================
+   ESTRUCTURA GENERAL
+   ========================================================= */
 
 .td-layout {
-
   display: grid;
-
   grid-template-columns: 268px minmax(0, 1fr);
-
   min-height: 100vh;
-
+  min-width: 0;
   font-family: var(--cl-fuente-texto);
-
   color: var(--cl-tinta);
-
   background: var(--cl-fondo);
-
 }
-
-
 
 .td-layout h1,
-
 .td-layout h2,
+.td-layout h3 {
+  margin: 0;
+  font-family: var(--cl-fuente-titulo);
+}
 
-.td-layout h3 { margin: 0; font-family: var(--cl-fuente-titulo); }
-
-
-
-.td-layout button { font-family: inherit; }
-
-
-
-/* ---------- Contenido ---------- */
+.td-layout button {
+  font-family: inherit;
+}
 
 .td-main {
-
   display: flex;
-
   flex-direction: column;
-
   gap: 28px;
-
   box-sizing: border-box;
-
   width: 100%;
-
-  max-width: 1120px;
-
+  min-width: 0;
+  max-width: 1440px;
   margin: 0 auto;
-
   padding: 36px 40px 28px;
-
 }
 
-
+/* =========================================================
+   ENCABEZADO
+   ========================================================= */
 
 .td-cabecera {
-
   display: flex;
-
   align-items: flex-start;
-
   justify-content: space-between;
-
   gap: 20px;
-
+  min-width: 0;
 }
-
-
 
 .td-eyebrow {
-
   display: inline-block;
-
   margin-bottom: 10px;
-
   padding: 4px 12px;
-
   border-radius: 999px;
-
   background: var(--cl-teal-claro);
-
   color: var(--cl-teal);
-
   font-size: 0.76rem;
-
   font-weight: 600;
-
   letter-spacing: 0.05em;
-
 }
 
+.td-cabecera h1 {
+  color: var(--cl-teal-oscuro);
+  font-size: clamp(1.65rem, 2.4vw, 2.1rem);
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
 
+.td-cabecera p {
+  max-width: 52ch;
+  margin: 8px 0 0;
+  color: var(--cl-suave);
+  line-height: 1.5;
+}
 
-.td-cabecera h1 { font-size: 2.1rem; line-height: 1.15; color: var(--cl-teal-oscuro); }
-
-.td-cabecera p { margin: 8px 0 0; max-width: 52ch; line-height: 1.5; color: var(--cl-suave); }
-
-
-
+/* Se conserva por compatibilidad si se utiliza en el encabezado */
 .td-notificaciones {
-
   position: relative;
-
-  flex: none;
-
   display: grid;
-
+  flex: none;
   place-items: center;
-
   width: 46px;
-
   height: 46px;
-
   border: 1px solid var(--cl-borde);
-
   border-radius: 14px;
-
   background: #fff;
-
   color: var(--cl-teal);
-
   cursor: pointer;
-
 }
 
-.td-notificaciones:hover { background: var(--cl-teal-claro); }
+.td-notificaciones:hover {
+  background: var(--cl-teal-claro);
+}
 
-.td-notificaciones:focus-visible { outline: 3px solid var(--cl-oro); outline-offset: 2px; }
+.td-notificaciones:focus-visible {
+  outline: 3px solid var(--cl-oro);
+  outline-offset: 2px;
+}
 
 .td-notificaciones span {
-
   position: absolute;
-
   top: 10px;
-
   right: 11px;
-
   width: 9px;
-
   height: 9px;
-
   border: 2px solid #fff;
-
   border-radius: 50%;
-
   background: var(--cl-oro);
-
 }
 
-
-
-/* ---------- Estadísticas ---------- */
+/* =========================================================
+   ESTADÍSTICAS
+   ========================================================= */
 
 .td-estadisticas {
-
   display: grid;
-
-  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 16px;
-
+  min-width: 0;
 }
-
-
 
 .td-stat-card {
-
   display: flex;
-
   align-items: center;
-
   gap: 14px;
-
+  min-width: 0;
   padding: 18px;
-
   border: 1px solid var(--cl-borde);
-
   border-radius: var(--cl-radio-grande);
-
   background: #fff;
-
 }
 
-.td-stat-card div:last-child { display: flex; flex-direction: column; min-width: 0; }
+.td-stat-card div:last-child {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
 
-.td-stat-card strong { font-family: var(--cl-fuente-titulo); font-size: 1.7rem; line-height: 1; }
+.td-stat-card strong {
+  font-family: var(--cl-fuente-titulo);
+  font-size: 1.7rem;
+  line-height: 1;
+}
 
-.td-stat-card span { margin-top: 5px; font-size: 0.85rem; color: var(--cl-suave); }
-
-
+.td-stat-card span {
+  margin-top: 5px;
+  color: var(--cl-suave);
+  font-size: 0.85rem;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
 
 .td-stat-icono {
-
-  flex: none;
-
   display: grid;
-
+  flex: none;
   place-items: center;
-
   width: 46px;
-
   height: 46px;
-
   border-radius: 14px;
-
 }
 
 .td-stat-icono.turquesa { background: var(--cl-teal-claro); color: var(--cl-teal); }
-
 .td-stat-icono.verde { background: var(--cl-verde-bg); color: var(--cl-verde); }
-
 .td-stat-icono.ambar { background: var(--cl-ambar-bg); color: var(--cl-ambar); }
-
 .td-stat-icono.rojo { background: var(--cl-rojo-bg); color: var(--cl-rojo); }
-
 .td-stat-icono.azul { background: #e1edf6; color: #1f5f8b; }
-
 .td-stat-icono.morado { background: #ece6f5; color: #5e3f94; }
 
-
-
-/* ---------- Secciones ---------- */
+/* =========================================================
+   SECCIONES GENERALES
+   ========================================================= */
 
 .td-seccion-negocios,
-
 .td-seccion-solicitudes {
-
+  box-sizing: border-box;
+  min-width: 0;
   padding: 26px;
-
   border: 1px solid var(--cl-borde);
-
   border-radius: var(--cl-radio-grande);
-
   background: #fff;
-
 }
-
-
 
 .td-seccion-encabezado {
-
   display: flex;
-
   align-items: flex-start;
-
   justify-content: space-between;
-
   gap: 16px;
-
+  min-width: 0;
   margin-bottom: 22px;
-
 }
 
-.td-seccion-encabezado p { margin: 6px 0 0; font-size: 0.93rem; color: var(--cl-suave); }
+.td-seccion-encabezado > div {
+  min-width: 0;
+}
 
+.td-seccion-encabezado p {
+  margin: 6px 0 0;
+  color: var(--cl-suave);
+  font-size: 0.93rem;
+  line-height: 1.5;
+}
 
+.td-titulo-seccion {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  color: var(--cl-teal);
+}
 
-.td-titulo-seccion { display: flex; align-items: center; gap: 10px; color: var(--cl-teal); }
+.td-titulo-seccion > svg {
+  flex: none;
+}
 
-.td-titulo-seccion h2 { font-size: 1.35rem; color: var(--cl-tinta); }
-
-
+.td-titulo-seccion h2 {
+  color: var(--cl-tinta);
+  font-size: 1.35rem;
+  line-height: 1.25;
+}
 
 .td-ver-todos {
-
   display: inline-flex;
-
-  align-items: center;
-
-  gap: 6px;
-
   flex: none;
-
+  align-items: center;
+  gap: 6px;
   padding: 8px 4px;
-
   border: 0;
-
   background: transparent;
-
   color: var(--cl-teal);
-
   font-weight: 600;
-
   cursor: pointer;
-
 }
 
-.td-ver-todos:hover { text-decoration: underline; }
+.td-ver-todos:hover {
+  text-decoration: underline;
+}
 
+.td-ver-todos:focus-visible {
+  outline: 3px solid var(--cl-oro);
+  outline-offset: 3px;
+  border-radius: 5px;
+}
 
+.td-mensaje {
+  margin: 0;
+  color: var(--cl-suave);
+}
 
-.td-mensaje { margin: 0; color: var(--cl-suave); }
+.td-mensaje-error {
+  color: var(--cl-rojo);
+}
 
-.td-mensaje-error { color: var(--cl-rojo); }
-
-
-
-/* ---------- Botón principal ---------- */
+/* =========================================================
+   BOTÓN PRINCIPAL Y ESTADOS VACÍOS
+   ========================================================= */
 
 .td-boton {
-
   display: inline-flex;
-
   align-items: center;
-
+  justify-content: center;
   gap: 8px;
-
-  height: 46px;
-
+  min-height: 46px;
   padding: 0 20px;
-
   border: 0;
-
   border-radius: var(--cl-radio);
-
   background: var(--cl-teal);
-
   color: #fff;
-
   font-weight: 600;
-
   cursor: pointer;
-
   transition: background 0.2s ease;
-
 }
 
-.td-boton:hover { background: var(--cl-teal-oscuro); }
+.td-boton:hover {
+  background: var(--cl-teal-oscuro);
+}
 
-.td-boton:focus-visible { outline: 3px solid var(--cl-oro); outline-offset: 3px; }
-
-
-
-/* ---------- Estados vacíos ---------- */
+.td-boton:focus-visible {
+  outline: 3px solid var(--cl-oro);
+  outline-offset: 3px;
+}
 
 .td-negocios-vacio,
-
 .td-solicitudes-vacio {
-
   display: flex;
-
   flex-direction: column;
-
   align-items: center;
-
   gap: 8px;
-
   padding: 32px 16px;
-
-  text-align: center;
-
   color: var(--cl-teal);
-
+  text-align: center;
 }
 
 .td-negocios-vacio h3,
-
-.td-solicitudes-vacio h3 { font-size: 1.15rem; color: var(--cl-tinta); }
+.td-solicitudes-vacio h3 {
+  color: var(--cl-tinta);
+  font-size: 1.15rem;
+}
 
 .td-negocios-vacio p,
-
-.td-solicitudes-vacio p { max-width: 42ch; margin: 0 0 8px; line-height: 1.5; color: var(--cl-suave); }
-
-
+.td-solicitudes-vacio p {
+  max-width: 42ch;
+  margin: 0 0 8px;
+  color: var(--cl-suave);
+  line-height: 1.5;
+}
 
 .td-negocios-ilustracion {
-
   display: grid;
-
   place-items: center;
-
   width: 64px;
-
   height: 64px;
-
   border-radius: 50%;
-
   background: var(--cl-teal-claro);
-
 }
 
-
-
-/* ---------- Tarjetas de negocio ---------- */
+/* =========================================================
+   TARJETAS DE NEGOCIOS
+   ========================================================= */
 
 .td-negocios-grid {
-
   display: grid;
-
-  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-
-  gap: 20px;
-
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 22px;
+  min-width: 0;
 }
-
-
 
 .td-negocio-card {
-
   display: flex;
-
   flex-direction: column;
-
+  min-width: 0;
   overflow: hidden;
-
   border: 1px solid var(--cl-borde);
-
   border-radius: var(--cl-radio-grande);
-
   background: #fff;
-
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-
+.td-negocio-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 28px rgba(20, 65, 65, 0.09);
+}
 
 .td-negocio-imagen {
-
   position: relative;
-
-  aspect-ratio: 16 / 10;
-
+  flex: none;
+  height: 205px;
+  overflow: hidden;
   background: var(--cl-teal-claro);
-
 }
 
-.td-negocio-imagen img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.td-negocio-imagen img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
 
-
+.td-negocio-card:hover .td-negocio-imagen img {
+  transform: scale(1.035);
+}
 
 .td-negocio-sin-imagen {
-
   display: grid;
-
   place-items: center;
-
   width: 100%;
-
   height: 100%;
-
   color: var(--cl-teal);
-
 }
-
-
 
 .td-negocio-etiqueta {
-
   position: absolute;
-
-  top: 12px;
-
-  left: 12px;
-
-  padding: 4px 12px;
-
+  top: 13px;
+  left: 13px;
+  padding: 6px 13px;
   border-radius: 999px;
-
   background: #fff;
-
   color: var(--cl-verde);
-
   font-size: 0.8rem;
-
-  font-weight: 600;
-
+  font-weight: 700;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 }
-
-
 
 .td-cambiar-foto {
-
   position: absolute;
-
   right: 12px;
-
   bottom: 12px;
-
   display: inline-flex;
-
   align-items: center;
-
+  justify-content: center;
   gap: 7px;
-
-  padding: 8px 14px;
-
+  max-width: calc(100% - 24px);
+  padding: 10px 15px;
   border-radius: 999px;
-
-  background: rgba(10, 58, 62, 0.88);
-
+  background: rgba(10, 58, 62, 0.92);
   color: #fff;
-
-  font-size: 0.85rem;
-
-  font-weight: 500;
-
+  font-size: 0.84rem;
+  font-weight: 600;
   cursor: pointer;
-
+  transition: background 0.2s ease;
 }
 
-.td-cambiar-foto:hover { background: var(--cl-teal-oscuro); }
+.td-cambiar-foto:hover {
+  background: var(--cl-teal-oscuro);
+}
 
-.td-cambiar-foto.subiendo { opacity: 0.7; cursor: wait; }
+.td-cambiar-foto.subiendo {
+  opacity: 0.7;
+  cursor: wait;
+}
 
+.td-negocio-contenido {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 13px;
+  min-width: 0;
+  padding: 20px;
+}
 
+.td-negocio-encabezado-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
 
-.td-negocio-contenido { display: flex; flex: 1; flex-direction: column; gap: 9px; padding: 18px; }
-
-.td-negocio-contenido h3 { font-size: 1.15rem; }
-
-
+.td-negocio-contenido h3 {
+  min-width: 0;
+  color: var(--cl-tinta);
+  font-family: var(--cl-fuente-titulo);
+  font-size: 1.18rem;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
 
 .td-negocio-categoria {
-
   display: inline-flex;
-
   align-items: center;
-
+  justify-content: center;
   gap: 6px;
-
-  align-self: flex-start;
-
-  padding: 4px 10px;
-
+  max-width: 100%;
+  padding: 6px 10px;
   border-radius: 999px;
-
   background: var(--cl-teal-claro);
-
   color: var(--cl-teal);
-
-  font-size: 0.8rem;
-
+  font-size: 0.78rem;
   font-weight: 600;
-
+  text-align: center;
+  overflow-wrap: anywhere;
 }
 
-
+.td-negocio-categoria svg {
+  flex: none;
+}
 
 .td-negocio-descripcion {
-
-  display: -webkit-box;
-
-  -webkit-line-clamp: 3;
-
-  -webkit-box-orient: vertical;
-
-  overflow: hidden;
-
   margin: 0;
-
-  font-size: 0.92rem;
-
-  line-height: 1.5;
-
   color: var(--cl-suave);
-
+  font-size: 0.91rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
 }
 
+.td-negocio-separador {
+  width: 100%;
+  height: 1px;
+  margin: 2px 0;
+  background: var(--cl-borde);
+}
 
+.td-negocio-informacion {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px 18px;
+  min-width: 0;
+}
 
-.td-negocio-dato { display: flex; align-items: flex-start; gap: 8px; font-size: 0.88rem; color: var(--cl-suave); }
+.td-negocio-dato {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  min-width: 0;
+  color: var(--cl-suave);
+  font-size: 0.86rem;
+  line-height: 1.45;
+}
 
-.td-negocio-dato svg { flex: none; margin-top: 2px; color: var(--cl-teal); }
+.td-negocio-dato > svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--cl-teal);
+}
 
+.td-negocio-dato > div {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
 
+.td-dato-etiqueta {
+  color: var(--cl-tinta);
+  font-size: 0.76rem;
+  font-weight: 700;
+}
 
-.td-negocio-acciones { display: flex; gap: 10px; margin-top: auto; padding-top: 10px; }
+.td-negocio-dato span:not(.td-dato-etiqueta) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
 
+.td-dato-completo {
+  grid-column: 1 / -1;
+}
 
+/* Acciones de cada negocio */
+.td-negocio-acciones {
+  display: grid;
+  grid-template-columns: minmax(95px, 0.8fr) minmax(0, 1.5fr);
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 18px;
+}
 
 .td-negocio-editar,
+.td-negocio-administrar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-width: 0;
+  min-height: 44px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-align: center;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.td-negocio-editar {
+  border: 1px solid var(--cl-borde);
+  background: #fff;
+  color: var(--cl-teal-oscuro);
+}
+
+.td-negocio-editar:hover {
+  background: var(--cl-teal-claro);
+}
 
 .td-negocio-administrar {
-
-  display: inline-flex;
-
-  align-items: center;
-
-  justify-content: center;
-
-  gap: 7px;
-
-  height: 42px;
-
-  padding: 0 14px;
-
-  border-radius: 10px;
-
-  font-size: 0.88rem;
-
-  font-weight: 600;
-
-  cursor: pointer;
-
+  border: 0;
+  background: var(--cl-teal);
+  color: #fff;
 }
 
-
-
-.td-negocio-editar { border: 1.5px solid var(--cl-borde); background: #fff; color: var(--cl-teal-oscuro); }
-
-.td-negocio-editar:hover { background: var(--cl-teal-claro); }
-
-
-
-.td-negocio-administrar { flex: 1; border: 0; background: var(--cl-teal); color: #fff; }
-
-.td-negocio-administrar:hover { background: var(--cl-teal-oscuro); }
-
-
+.td-negocio-administrar:hover {
+  background: var(--cl-teal-oscuro);
+}
 
 .td-negocio-editar:focus-visible,
-
-.td-negocio-administrar:focus-visible { outline: 3px solid var(--cl-oro); outline-offset: 2px; }
-
-
-
-/* ---------- Tabla de solicitudes ---------- */
-
-.td-tabla-contenedor { overflow-x: auto; }
-
-
-
-.td-tabla { width: 100%; border-collapse: collapse; font-size: 0.93rem; }
-
-
-
-.td-tabla th {
-
-  padding: 0 14px 12px;
-
-  text-align: left;
-
-  font-size: 0.82rem;
-
-  font-weight: 600;
-
-  color: var(--cl-suave);
-
-  white-space: nowrap;
-
+.td-negocio-administrar:focus-visible {
+  outline: 3px solid var(--cl-oro);
+  outline-offset: 2px;
 }
 
+/* =========================================================
+   TABLA DE SOLICITUDES
+   ========================================================= */
 
+.td-tabla-contenedor {
+  width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+}
 
-.td-tabla td { padding: 15px 14px; border-top: 1px solid var(--cl-borde); white-space: nowrap; }
+.td-tabla {
+  width: 100%;
+  min-width: 720px;
+  border-collapse: collapse;
+  font-size: 0.93rem;
+}
 
+.td-tabla th {
+  padding: 0 14px 12px;
+  color: var(--cl-suave);
+  text-align: left;
+  font-size: 0.82rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
 
+.td-tabla td {
+  padding: 15px 14px;
+  border-top: 1px solid var(--cl-borde);
+  white-space: nowrap;
+}
 
-.td-negocio-celda svg { margin-right: 10px; vertical-align: middle; color: var(--cl-teal); }
+.td-negocio-celda svg {
+  margin-right: 10px;
+  vertical-align: middle;
+  color: var(--cl-teal);
+}
 
-.td-negocio-celda strong { vertical-align: middle; }
-
-
+.td-negocio-celda strong {
+  vertical-align: middle;
+}
 
 .td-estado {
-
   display: inline-block;
-
   padding: 5px 12px;
-
   border-radius: 999px;
-
   font-size: 0.82rem;
-
   font-weight: 600;
-
 }
 
 .td-estado.aprobada { background: var(--cl-verde-bg); color: var(--cl-verde); }
-
 .td-estado.pendiente { background: var(--cl-ambar-bg); color: var(--cl-ambar); }
-
 .td-estado.rechazada { background: var(--cl-rojo-bg); color: var(--cl-rojo); }
-
 .td-estado.cancelada { background: var(--cl-gris-bg); color: var(--cl-suave); }
 
-
-
-/* ---------- Pie ---------- */
+/* =========================================================
+   PIE DE PÁGINA
+   ========================================================= */
 
 .td-pie {
-
   display: flex;
-
   justify-content: space-between;
-
   flex-wrap: wrap;
-
   gap: 12px;
-
+  margin-top: auto;
   padding-top: 16px;
-
   border-top: 1px solid var(--cl-borde);
-
-  font-size: 0.85rem;
-
   color: var(--cl-suave);
-
+  font-size: 0.85rem;
 }
 
+/* =========================================================
+   TABLETS Y LAPTOPS PEQUEÑAS
+   ========================================================= */
 
+@media (max-width: 1180px) {
+  .td-main {
+    padding-right: 28px;
+    padding-left: 28px;
+  }
 
+  .td-estadisticas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 
-/* ---------- Responsivo del contenido ---------- */
+  .td-negocios-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
 
+  .td-negocio-encabezado-card {
+    grid-template-columns: 1fr;
+    justify-items: start;
+  }
+}
+
+/* Cuando la barra lateral se convierte en navegación superior */
 @media (max-width: 900px) {
-  .td-layout { grid-template-columns: 1fr; }
-  .td-main { padding: 24px 18px; }
-  .td-cabecera h1 { font-size: 1.7rem; }
+  .td-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .td-main {
+    width: 100%;
+    max-width: 100%;
+    padding: 25px 22px;
+  }
+
+  .td-seccion-negocios,
+  .td-seccion-solicitudes {
+    padding: 22px;
+  }
+}
+
+/* =========================================================
+   CELULARES
+   ========================================================= */
+
+@media (max-width: 700px) {
+  .td-main {
+    gap: 22px;
+    padding: 20px 15px 24px;
+  }
+
+  .td-cabecera h1 {
+    font-size: 1.65rem;
+  }
+
+  .td-cabecera p {
+    font-size: 0.92rem;
+  }
+
+  .td-estadisticas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 11px;
+  }
+
+  .td-stat-card {
+    gap: 10px;
+    padding: 14px;
+  }
+
+  .td-stat-icono {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+  }
+
+  .td-stat-icono svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .td-stat-card strong {
+    font-size: 1.45rem;
+  }
+
+  .td-stat-card span {
+    font-size: 0.78rem;
+  }
+
+  .td-seccion-negocios,
+  .td-seccion-solicitudes {
+    padding: 18px;
+    border-radius: 14px;
+  }
+
+  .td-seccion-encabezado {
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+
+  .td-titulo-seccion {
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .td-titulo-seccion svg {
+    width: 21px;
+    height: 21px;
+    margin-top: 2px;
+  }
+
+  .td-titulo-seccion h2 {
+    font-size: 1.15rem;
+  }
+
+  .td-seccion-encabezado p {
+    font-size: 0.86rem;
+  }
+
+  .td-ver-todos {
+    align-self: flex-start;
+    padding: 5px 0;
+  }
+
+  .td-negocios-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .td-negocio-imagen {
+    height: 190px;
+  }
+
+  .td-negocio-contenido {
+    padding: 17px;
+  }
+
+  .td-negocio-encabezado-card {
+    grid-template-columns: 1fr;
+    justify-items: start;
+    gap: 8px;
+  }
+
+  .td-negocio-informacion {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px 12px;
+  }
+
+  .td-negocio-acciones {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: 8px;
+  }
+
+  .td-negocio-editar,
+  .td-negocio-administrar {
+    padding-right: 8px;
+    padding-left: 8px;
+    font-size: 0.8rem;
+  }
+
+  .td-pie {
+    font-size: 0.8rem;
+  }
+}
+
+/* =========================================================
+   CELULARES ESTRECHOS
+   ========================================================= */
+
+@media (max-width: 440px) {
+  .td-main {
+    padding-right: 11px;
+    padding-left: 11px;
+  }
+
+  .td-cabecera h1 {
+    font-size: 1.48rem;
+  }
+
+  .td-estadisticas {
+    gap: 9px;
+  }
+
+  .td-stat-card {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 9px;
+    padding: 12px;
+  }
+
+  .td-stat-card strong {
+    font-size: 1.35rem;
+  }
+
+  .td-seccion-negocios,
+  .td-seccion-solicitudes {
+    padding: 15px 13px;
+  }
+
+  .td-negocio-imagen {
+    height: 170px;
+  }
+
+  .td-negocio-informacion {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .td-dato-completo {
+    grid-column: auto;
+  }
+
+  .td-negocio-acciones {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .td-negocio-editar,
+  .td-negocio-administrar {
+    min-height: 43px;
+    font-size: 0.86rem;
+  }
+
+  .td-pie {
+    flex-direction: column;
+    gap: 6px;
+  }
+}
+
+/* Accesibilidad: evitar animaciones intensas si el usuario las desactiva */
+@media (prefers-reduced-motion: reduce) {
+  .td-negocio-card,
+  .td-negocio-imagen img,
+  .td-cambiar-foto,
+  .td-boton {
+    transition: none;
+  }
+
+  .td-negocio-card:hover {
+    transform: none;
+  }
+
+  .td-negocio-card:hover .td-negocio-imagen img {
+    transform: none;
+  }
 }

@@ -1,0 +1,663 @@
+
+@import "../../styles/tema.css";
+
+/* =========================================
+   ESTRUCTURA GENERAL
+========================================= */
+* {
+    box-sizing: border-box;
+}
+
+.en-layout {
+    display: grid;
+    grid-template-columns: 268px minmax(0, 1fr);
+    align-items: start;
+    width: 100%;
+    min-height: 100vh;
+    overflow-x: clip;
+    font-family: var(--cl-fuente-texto);
+    color: var(--cl-tinta);
+    background: var(--cl-fondo);
+}
+
+.en-main {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    width: 100%;
+    max-width: 1000px;
+    min-width: 0;
+    margin: 0 auto;
+    padding: 36px 40px 28px;
+}
+
+/* =========================================
+   ENCABEZADO
+========================================= */
+.en-header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 9px;
+    width: 100%;
+}
+
+.en-volver {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+    padding: 8px 0;
+    border: 0;
+    background: transparent;
+    color: var(--cl-teal);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.en-volver:hover {
+    color: var(--cl-teal-oscuro);
+}
+
+.en-eyebrow {
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: var(--cl-teal-claro);
+    color: var(--cl-teal);
+    font-size: .76rem;
+    font-weight: 700;
+    letter-spacing: .05em;
+}
+
+.en-header h1 {
+    margin: 0;
+    color: var(--cl-teal-oscuro);
+    font-family: var(--cl-fuente-titulo);
+    font-size: 2rem;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+}
+
+.en-header p {
+    max-width: 650px;
+    margin: 0;
+    color: var(--cl-suave);
+    line-height: 1.6;
+}
+
+/* =========================================
+   FORMULARIO Y SECCIONES
+========================================= */
+.en-formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    width: 100%;
+    min-width: 0;
+}
+
+.en-seccion {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    width: 100%;
+    min-width: 0;
+    padding: 25px;
+    border: 1px solid var(--cl-borde);
+    border-radius: var(--cl-radio-grande);
+    background: #fff;
+}
+
+.en-seccion-titulo {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    min-width: 0;
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--cl-borde);
+    color: var(--cl-teal);
+}
+
+.en-seccion-titulo > svg {
+    flex: none;
+    margin-top: 2px;
+}
+
+.en-seccion-titulo > div {
+    min-width: 0;
+}
+
+.en-seccion-titulo h2 {
+    margin: 0;
+    color: var(--cl-tinta);
+    font-family: var(--cl-fuente-titulo);
+    font-size: 1.15rem;
+    line-height: 1.35;
+}
+
+.en-seccion-titulo p {
+    margin: 5px 0 0;
+    color: var(--cl-suave);
+    font-size: .88rem;
+    line-height: 1.5;
+}
+
+/* =========================================
+   CAMPOS
+========================================= */
+.en-campo {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    width: 100%;
+    min-width: 0;
+}
+
+.en-campo label {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    color: var(--cl-tinta);
+    font-size: .9rem;
+    font-weight: 600;
+}
+
+.en-campo input,
+.en-campo textarea {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--cl-borde);
+    border-radius: 10px;
+    outline: none;
+    background: #fff;
+    color: var(--cl-tinta);
+    font-family: inherit;
+    font-size: .93rem;
+    transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.en-campo input {
+    min-height: 45px;
+}
+
+.en-campo textarea {
+    min-height: 90px;
+    resize: vertical;
+    line-height: 1.5;
+}
+
+.en-campo input::placeholder,
+.en-campo textarea::placeholder {
+    color: #9aa6a6;
+}
+
+.en-campo input:focus,
+.en-campo textarea:focus {
+    border-color: var(--cl-teal);
+    box-shadow: 0 0 0 3px var(--cl-teal-claro);
+}
+
+.en-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    width: 100%;
+    min-width: 0;
+}
+
+.en-ayuda {
+    margin: -7px 0 0;
+    color: var(--cl-suave);
+    font-size: .82rem;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+/* =========================================
+   BUSCADOR DE UBICACIÓN
+========================================= */
+.en-buscador-ubicacion {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 12px;
+    width: 100%;
+    min-width: 0;
+}
+
+.en-buscador-campo {
+    min-width: 0;
+}
+
+.en-boton-buscar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 45px;
+    padding: 0 18px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--cl-teal);
+    color: #fff;
+    font: inherit;
+    font-size: .9rem;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background .2s ease, opacity .2s ease;
+}
+
+.en-boton-buscar:hover {
+    background: var(--cl-teal-oscuro);
+}
+
+.en-boton-buscar:disabled {
+    opacity: .65;
+    cursor: not-allowed;
+}
+
+.en-error-busqueda {
+    margin: -8px 0 0;
+    color: #a52e2e;
+    font-size: .84rem;
+    line-height: 1.5;
+}
+
+/* =========================================
+   MAPA
+========================================= */
+.en-mapa-contenedor {
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--cl-borde);
+    border-radius: 12px;
+    background: #f7faf9;
+}
+
+.en-mapa-instruccion {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 13px;
+    color: var(--cl-suave);
+    font-size: .84rem;
+    line-height: 1.45;
+}
+
+.en-mapa-instruccion svg {
+    flex: none;
+    color: var(--cl-teal);
+}
+
+.en-mapa {
+    z-index: 1;
+    display: block;
+    width: 100%;
+    height: 360px;
+}
+
+.en-mapa .leaflet-control-attribution {
+    font-size: 10px;
+}
+
+/* =========================================
+   ALERTAS
+========================================= */
+.en-alerta {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    width: 100%;
+    padding: 13px 15px;
+    border-radius: 10px;
+    font-size: .9rem;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.en-alerta-error {
+    border: 1px solid #f1caca;
+    background: #fff2f2;
+    color: #a52e2e;
+}
+
+.en-alerta-exito {
+    border: 1px solid #b9e4d0;
+    background: #effaf4;
+    color: #24734c;
+}
+
+.en-alerta svg {
+    flex: none;
+}
+
+/* =========================================
+   BOTONES DE ACCIÓN
+========================================= */
+.en-acciones {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 5px 0;
+}
+
+.en-cancelar,
+.en-guardar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 45px;
+    padding: 0 20px;
+    border-radius: 10px;
+    font: inherit;
+    font-size: .92rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .2s ease, opacity .2s ease;
+}
+
+.en-cancelar {
+    border: 1px solid var(--cl-borde);
+    background: #fff;
+    color: var(--cl-tinta);
+}
+
+.en-cancelar:hover {
+    background: var(--cl-gris-bg);
+}
+
+.en-guardar {
+    border: 0;
+    background: var(--cl-teal);
+    color: #fff;
+}
+
+.en-guardar:hover {
+    background: var(--cl-teal-oscuro);
+}
+
+.en-cancelar:disabled,
+.en-guardar:disabled {
+    opacity: .65;
+    cursor: not-allowed;
+}
+
+/* =========================================
+   CARGA Y FOOTER
+========================================= */
+.en-estado {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    min-height: 220px;
+    color: var(--cl-suave);
+    text-align: center;
+}
+
+.en-spinner {
+    animation: en-girar 1s linear infinite;
+}
+
+@keyframes en-girar {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.en-footer {
+    margin-top: auto;
+    padding-top: 16px;
+    border-top: 1px solid var(--cl-borde);
+    color: var(--cl-suave);
+    font-size: .85rem;
+}
+
+/* =========================================
+   TABLETS
+========================================= */
+@media (min-width: 601px) and (max-width: 1100px) {
+    .en-main {
+        padding: 30px 24px;
+    }
+
+    .en-seccion {
+        padding: 22px;
+    }
+}
+
+/* =========================================
+   MÓVIL Y TABLET
+   IMPORTANTE:
+   El encabezado y el sidebar móvil son
+   controlados por TrabajadorSidebar.css.
+   No se modifica la posición del aside aquí.
+========================================= */
+@media (max-width: 900px) {
+    .en-layout {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+        min-height: 100vh;
+        min-height: 100dvh;
+        margin: 0;
+        padding: 0;
+        overflow-x: clip;
+    }
+
+    .en-main {
+        display: flex;
+        flex: 1 1 auto;
+        flex-direction: column;
+        width: 100%;
+        max-width: 850px;
+        min-width: 0;
+        margin: 0 auto;
+        padding: 20px 22px 28px;
+        gap: 18px;
+    }
+
+    .en-header {
+        margin: 0;
+        padding: 0;
+    }
+}
+
+/* =========================================
+   CELULARES
+========================================= */
+@media (max-width: 600px) {
+    .en-main {
+        width: 100%;
+        padding: 12px 15px 25px;
+        gap: 18px;
+    }
+
+    .en-header {
+        gap: 8px;
+    }
+
+    .en-volver {
+        margin-bottom: 7px;
+        font-size: .9rem;
+    }
+
+    .en-header h1 {
+        font-size: 1.65rem;
+    }
+
+    .en-header p {
+        font-size: .9rem;
+    }
+
+    .en-formulario {
+        gap: 15px;
+    }
+
+    .en-seccion {
+        gap: 16px;
+        padding: 18px 15px;
+        border-radius: 14px;
+    }
+
+    .en-seccion-titulo {
+        gap: 10px;
+        padding-bottom: 13px;
+    }
+
+    .en-seccion-titulo h2 {
+        font-size: 1.05rem;
+    }
+
+    .en-seccion-titulo p {
+        font-size: .83rem;
+    }
+
+    .en-campo label {
+        font-size: .87rem;
+    }
+
+    .en-campo input,
+    .en-campo textarea {
+        padding: 12px;
+        font-size: 16px;
+    }
+
+    .en-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 15px;
+    }
+
+    .en-buscador-ubicacion {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 10px;
+    }
+
+    .en-boton-buscar {
+        width: 100%;
+        min-height: 46px;
+    }
+
+    .en-mapa-instruccion {
+        align-items: flex-start;
+        padding: 10px;
+        font-size: .8rem;
+    }
+
+    .en-mapa {
+        height: 280px;
+    }
+
+    .en-ayuda {
+        font-size: .8rem;
+    }
+
+    .en-acciones {
+        flex-direction: column-reverse;
+        gap: 10px;
+        padding-top: 0;
+    }
+
+    .en-cancelar,
+    .en-guardar {
+        width: 100%;
+        min-height: 47px;
+    }
+
+    .en-alerta {
+        padding: 12px;
+        font-size: .85rem;
+    }
+}
+
+/* =========================================
+   CELULARES PEQUEÑOS
+========================================= */
+@media (max-width: 380px) {
+    .en-main {
+        padding-right: 11px;
+        padding-left: 11px;
+    }
+
+    .en-seccion {
+        padding: 16px 12px;
+    }
+
+    .en-header h1 {
+        font-size: 1.5rem;
+    }
+
+    .en-seccion-titulo h2 {
+        font-size: 1rem;
+    }
+
+    .en-mapa {
+        height: 250px;
+    }
+
+    .en-volver {
+        font-size: .84rem;
+    }
+}
+
+/* =========================================
+   ESCRITORIO
+========================================= */
+@media (min-width: 901px) {
+    .en-layout {
+        display: grid;
+        grid-template-columns: 268px minmax(0, 1fr);
+        align-items: start;
+        min-height: 100vh;
+    }
+
+    .en-layout > .td-sidebar {
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        right: auto !important;
+        bottom: 0 !important;
+        width: 268px;
+        height: 100vh;
+        min-height: 100vh;
+        overflow-y: auto;
+        overflow-x: hidden;
+        z-index: 1000;
+    }
+
+    .en-main {
+        grid-column: 2;
+        width: 100%;
+        max-width: 1000px;
+        min-width: 0;
+        margin: 0 auto;
+        padding: 36px 40px 28px;
+    }
+}
+
+/* =========================================
+   ACCESIBILIDAD
+========================================= */
+@media (prefers-reduced-motion: reduce) {
+    .en-spinner {
+        animation: none;
+    }
+
+    .en-campo input,
+    .en-campo textarea,
+    .en-boton-buscar,
+    .en-cancelar,
+    .en-guardar {
+        transition: none;
+    }
+}

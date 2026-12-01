@@ -1,340 +1,531 @@
+
 @import "../../styles/tema.css";
 
-/* ---------- Barra lateral ---------- */
+/* =========================================
+   SIDEBAR - ESCRITORIO
+========================================= */
 
 .td-sidebar {
-
   position: sticky;
-
   top: 0;
+  z-index: 100;
 
   display: flex;
-
   flex-direction: column;
-
   gap: 8px;
 
+  width: 268px;
+  min-width: 268px;
   height: 100vh;
 
   box-sizing: border-box;
-
   padding: 26px 18px;
 
+  overflow-x: hidden;
   overflow-y: auto;
 
   background:
-
-    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.04) 0 1px, transparent 1px 56px),
-
-    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.04) 0 1px, transparent 1px 56px),
-
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.04) 0 1px,
+      transparent 1px 56px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.04) 0 1px,
+      transparent 1px 56px
+    ),
     var(--cl-teal);
 
   color: #fff;
-
 }
 
+/* =========================================
+   ENCABEZADO MÓVIL
+========================================= */
 
+.td-mobile-header {
+  display: none;
+}
+
+.td-mobile-marca {
+  color: var(--cl-teal-oscuro);
+  font-family: var(--cl-fuente-titulo);
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: 0.035em;
+  text-decoration: none;
+}
+
+.td-mobile-toggle {
+  display: none;
+}
+
+/* =========================================
+   MARCA DEL SIDEBAR
+========================================= */
 
 .td-marca {
-
   display: flex;
-
   align-items: center;
-
   gap: 10px;
 
   margin-bottom: 14px;
 
+  color: #fff;
   font-family: var(--cl-fuente-titulo);
-
   font-size: 1.25rem;
-
   font-weight: 700;
-
+  text-decoration: none;
 }
 
-
-
 .td-logo {
-
   display: grid;
-
+  flex: none;
   place-items: center;
 
   width: 38px;
-
   height: 38px;
 
   border-radius: 12px;
-
   background: var(--cl-oro);
-
   color: var(--cl-teal-oscuro);
-
 }
 
-
+/* =========================================
+   PERFIL DEL TRABAJADOR
+========================================= */
 
 .td-perfil {
-
   display: flex;
-
   align-items: center;
-
   gap: 12px;
 
+  min-width: 0;
   margin-bottom: 14px;
-
   padding: 12px;
 
   border-radius: 14px;
-
   background: rgba(255, 255, 255, 0.09);
-
 }
 
-.td-perfil div { display: flex; flex-direction: column; min-width: 0; }
+.td-perfil div {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
 
-.td-perfil strong { font-size: 0.95rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.td-perfil strong {
+  overflow: hidden;
 
-.td-perfil div span { font-size: 0.8rem; color: #b5d5d0; }
+  color: #fff;
+  font-size: 0.95rem;
 
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
 
+.td-perfil div span {
+  color: #b5d5d0;
+  font-size: 0.8rem;
+}
 
 .td-avatar {
-
-  flex: none;
-
   display: grid;
-
+  flex: none;
   place-items: center;
 
   width: 42px;
-
   height: 42px;
 
   border-radius: 50%;
-
   background: var(--cl-oro);
-
   color: var(--cl-teal-oscuro);
-
   font-weight: 700;
-
 }
 
-
+/* =========================================
+   ETIQUETAS DEL MENÚ
+========================================= */
 
 .td-menu-label {
-
   margin: 6px 0 4px 14px;
 
-  font-size: 0.74rem;
-
-  font-weight: 600;
-
-  letter-spacing: 0.06em;
-
   color: #9cc4be;
-
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
 }
 
+/* =========================================
+   NAVEGACIÓN
+========================================= */
 
-
-.td-nav { display: flex; flex-direction: column; gap: 3px; }
-
-
+.td-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
 
 .td-enlace {
-
   display: flex;
-
   align-items: center;
-
   gap: 12px;
 
   width: 100%;
+  min-width: 0;
 
+  box-sizing: border-box;
   padding: 11px 14px;
 
   border: 0;
-
   border-radius: 12px;
 
   background: transparent;
-
   color: #d3e8e4;
 
+  font-family: inherit;
   font-size: 0.95rem;
-
   font-weight: 500;
 
   text-align: left;
+  text-decoration: none;
 
   cursor: pointer;
 
-  transition: background 0.2s ease;
-
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
 }
 
-.td-enlace:hover { background: rgba(255, 255, 255, 0.09); }
+.td-enlace > svg {
+  flex: none;
+}
 
-.td-enlace.activo { background: #fff; color: var(--cl-teal-oscuro); font-weight: 600; }
+.td-enlace:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.09);
+}
 
-.td-enlace:focus-visible { outline: 3px solid var(--cl-oro); outline-offset: 2px; }
+.td-enlace.activo {
+  background: #fff;
+  color: var(--cl-teal-oscuro);
+  font-weight: 600;
+}
 
+.td-enlace:focus-visible {
+  outline: 3px solid var(--cl-oro);
+  outline-offset: 2px;
+}
 
+.td-enlace:disabled {
+  opacity: 0.58;
+  cursor: not-allowed;
+}
 
-.td-sidebar-separador { height: 1px; margin: 12px 0 6px; background: rgba(255, 255, 255, 0.14); }
+/* =========================================
+   SEPARADOR
+========================================= */
 
+.td-sidebar-separador {
+  flex: none;
 
+  height: 1px;
+  margin: 12px 0 6px;
 
-.td-logout { margin-top: auto; padding-top: 16px; }
+  background: rgba(255, 255, 255, 0.14);
+}
+
+/* =========================================
+   CERRAR SESIÓN
+========================================= */
+
+.td-logout {
+  margin-top: auto;
+  padding-top: 16px;
+}
 
 .td-sidebar .td-logout button {
-
   width: 100%;
+  min-height: 43px;
 
+  box-sizing: border-box;
   padding: 11px 14px;
 
   border: 1px solid rgba(255, 255, 255, 0.35);
-
   border-radius: 12px;
 
   background: transparent;
-
   color: #fff;
 
   font: inherit;
-
   font-weight: 500;
 
   cursor: pointer;
-
+  transition: background 0.2s ease;
 }
 
-.td-sidebar .td-logout button:hover { background: rgba(255, 255, 255, 0.1); }
-
-
-
-
-/* ---------- Responsivo del menú lateral ---------- */
-
-
-/* RESPONSIVO DEL MENÚ LATERAL */
-@media (max-width: 900px) {
-    .td-sidebar {
-        position: relative;
-        top: auto;
-        width: 100%;
-        height: auto;
-        min-width: 0;
-        box-sizing: border-box;
-        flex-direction: row;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 10px;
-        padding: 12px 16px;
-        overflow: hidden;
-    }
-    .td-marca {
-        margin: 0;
-        flex: 1;
-    }
-    .td-perfil,
-    .td-menu-label,
-    .td-sidebar-separador {
-        display: none;
-    }
-    .td-nav {
-        display: flex;
-        flex-direction: row;
-        order: 3;
-        width: 100%;
-        max-width: 100%;
-        min-width: 0;
-        gap: 6px;
-        overflow-x: auto;
-        overflow-y: hidden;
-        padding: 3px 0 8px;
-        scrollbar-width: thin;
-    }
-    .td-enlace {
-        display: inline-flex;
-        flex: 0 0 auto;
-        width: auto;
-        white-space: nowrap;
-        padding: 10px 12px;
-        font-size: 13px;
-    }
-    .td-logout {
-        width: auto;
-        margin: 0 0 0 auto;
-        padding: 0;
-    }
-    .td-sidebar .td-logout button {
-        width: auto;
-        padding: 9px 12px;
-        white-space: nowrap;
-        font-size: 13px;
-    }
-}
-@media (max-width: 480px) {
-    .td-sidebar {
-        gap: 8px;
-        padding: 10px 12px;
-    }
-    .td-marca {
-        font-size: 1.05rem;
-    }
-    .td-logo {
-        width: 34px;
-        height: 34px;
-    }
-    .td-sidebar .td-logout button {
-        padding: 8px 10px;
-        font-size: 12px;
-    }
-    .td-enlace {
-        padding: 9px 10px;
-        font-size: 12px;
-    }
+.td-sidebar .td-logout button:hover {
+  background: rgba(255, 255, 255, 0.1);
 }
 
+/* =========================================
+   CONTADOR DE MENSAJES
+========================================= */
 
-.td-mensajes-badge {
-  margin-left: auto;
-  min-width: 21px;
-  height: 21px;
-  padding: 0 6px;
+.td-mensajes-contador {
   display: inline-flex;
+  flex: none;
   align-items: center;
   justify-content: center;
-  border-radius: 50px;
-  background-color: #b4233c;
-  color: #ffffff;
-  font-size: 11px;
-  font-weight: 700;
-  line-height: 1;
-}
 
-
-/* CONTADOR DE MENSAJES SIN LEER */
-.td-mensajes-contador {
-  margin-left: auto;
   min-width: 23px;
   height: 23px;
+
+  margin-left: auto;
   padding: 0 6px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+
   border-radius: 20px;
   background: #e5484d;
-  color: #ffffff;
+  color: #fff;
+
   font-size: 12px;
   font-weight: 700;
   line-height: 1;
-  flex-shrink: 0;
+
   box-shadow: 0 2px 6px rgba(229, 72, 77, 0.25);
+}
+
+/* =========================================
+   TABLETS Y CELULARES
+========================================= */
+
+@media (max-width: 900px) {
+
+  /* ENCABEZADO SUPERIOR */
+
+  .td-mobile-header {
+    position: sticky;
+    top: 0;
+    z-index: 120;
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 18px;
+
+    width: 100%;
+    min-height: 66px;
+
+    box-sizing: border-box;
+    padding: 10px 20px;
+
+    background: #fff;
+    border-bottom: 1px solid var(--cl-borde);
+
+    box-shadow: 0 2px 12px rgba(20, 65, 65, 0.06);
+  }
+
+  /* BOTÓN HAMBURGUESA */
+
+  .td-mobile-toggle {
+    display: grid;
+    flex: none;
+    place-items: center;
+
+    width: 42px;
+    height: 42px;
+
+    border: 0;
+    border-radius: 10px;
+
+    background: transparent;
+    color: var(--cl-teal);
+
+    cursor: pointer;
+    transition: background 0.2s ease;
+  }
+
+  .td-mobile-toggle:hover {
+    background: var(--cl-teal-claro);
+  }
+
+  .td-mobile-toggle:focus-visible {
+    outline: 3px solid var(--cl-oro);
+    outline-offset: 2px;
+  }
+
+  /* NOMBRE CONECTALOCAL */
+
+  .td-mobile-marca {
+    color: var(--cl-teal-oscuro);
+    font-family: var(--cl-fuente-titulo);
+    font-size: 1.15rem;
+    font-weight: 800;
+    letter-spacing: 0.035em;
+    text-decoration: none;
+  }
+
+  /* FONDO OSCURO */
+
+  .td-sidebar-overlay {
+    position: fixed;
+    inset: 66px 0 0;
+    z-index: 130;
+
+    display: block;
+
+    width: 100%;
+    height: calc(100dvh - 66px);
+
+    border: 0;
+    background: rgba(10, 30, 32, 0.48);
+
+    cursor: pointer;
+  }
+
+  /* MENÚ LATERAL DESPLEGABLE */
+
+  .td-sidebar {
+    position: fixed;
+    top: 66px;
+    bottom: 0;
+    left: 0;
+
+    z-index: 140;
+
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+
+    width: min(300px, 86vw);
+    min-width: 0;
+    height: calc(100dvh - 66px);
+
+    box-sizing: border-box;
+    padding: 22px 18px;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    box-shadow: 12px 0 28px rgba(0, 0, 0, 0.16);
+
+    transform: translateX(-105%);
+    visibility: hidden;
+
+    transition:
+      transform 0.25s ease,
+      visibility 0.25s ease;
+  }
+
+  .td-sidebar.td-sidebar-abierto {
+    transform: translateX(0);
+    visibility: visible;
+  }
+
+  /* OCULTAR LOGO DUPLICADO */
+
+  .td-sidebar > .td-marca {
+    display: none;
+  }
+
+  /* MOSTRAR PERFIL */
+
+  .td-sidebar .td-perfil {
+    display: flex;
+  }
+
+  .td-sidebar .td-menu-label,
+  .td-sidebar .td-sidebar-separador {
+    display: block;
+  }
+
+  /* MENÚ VERTICAL */
+
+  .td-sidebar .td-nav {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    gap: 4px;
+
+    overflow: visible;
+  }
+
+  .td-sidebar .td-enlace {
+    display: flex;
+    flex: none;
+
+    width: 100%;
+    min-height: 45px;
+
+    padding: 11px 14px;
+
+    font-size: 0.93rem;
+    white-space: normal;
+  }
+
+  /* CERRAR SESIÓN */
+
+  .td-sidebar .td-logout {
+    width: 100%;
+    margin: auto 0 0;
+    padding-top: 16px;
+  }
+
+  .td-sidebar .td-logout button {
+    width: 100%;
+    min-height: 44px;
+
+    padding: 11px 14px;
+    font-size: 0.92rem;
+  }
+}
+
+/* =========================================
+   CELULARES PEQUEÑOS
+========================================= */
+
+@media (max-width: 480px) {
+
+  .td-mobile-header {
+    min-height: 62px;
+    gap: 12px;
+    padding: 8px 14px;
+  }
+
+  .td-mobile-toggle {
+    width: 42px;
+    height: 42px;
+  }
+
+  .td-mobile-marca {
+    font-size: 1.05rem;
+  }
+
+  .td-sidebar-overlay {
+    inset: 62px 0 0;
+    height: calc(100dvh - 62px);
+  }
+
+  .td-sidebar {
+    top: 62px;
+    width: min(290px, 88vw);
+    height: calc(100dvh - 62px);
+
+    padding: 18px 15px;
+  }
+}
+
+/* =========================================
+   ACCESIBILIDAD
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .td-sidebar,
+  .td-enlace,
+  .td-mobile-toggle {
+    transition: none;
+  }
 }

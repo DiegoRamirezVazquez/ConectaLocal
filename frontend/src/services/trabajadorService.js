@@ -240,3 +240,102 @@ export const eliminarFotoNegocio = async (
 
     return data;
 };
+
+// ACTUALIZAR LOS DATOS GENERALES DE UN NEGOCIO.
+export const actualizarDatosNegocio = async (negocioId, datosNegocio) => {
+    const response = await fetch(
+        `${API_URL}/negocios/${negocioId}`,
+        {
+            method: 'PATCH',
+            credentials: 'include',
+            headers: {
+                'Accept': 'application/json',
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(datosNegocio)
+        }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) {
+        const error = new Error(
+            data.mensaje ||
+            data.message ||
+            'No fue posible actualizar los datos del negocio.'
+        );
+
+        error.status = response.status;
+        error.codigo = data.codigo;
+
+        throw error;
+    }
+
+    return data;
+};
+
+
+
+// CONSULTAR EL RESUMEN DE RESEÑAS DE LOS NEGOCIOS DEL TRABAJADOR.
+export const obtenerResumenResenasTrabajador = async () => {
+    const response = await fetch(
+        `${API_URL}/resenas/trabajador/mis-negocios`,
+        {
+            method: 'GET',
+            credentials: 'include',
+            headers: {
+                'Accept': 'application/json'
+            }
+        }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) {
+        const error = new Error(
+            data.mensaje ||
+            data.message ||
+            'No fue posible consultar el resumen de reseñas.'
+        );
+
+        error.status = response.status;
+        error.codigo = data.codigo;
+
+        throw error;
+    }
+
+    return data.negocios || [];
+};
+
+
+// CONSULTAR LAS RESEÑAS INDIVIDUALES DE UN NEGOCIO.
+export const obtenerResenasDeNegocio = async (negocioId) => {
+    const response = await fetch(
+        `${API_URL}/resenas/negocio/${negocioId}`,
+        {
+            method: 'GET',
+            credentials: 'include',
+            headers: {
+                'Accept': 'application/json'
+            }
+        }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) {
+        const error = new Error(
+            data.mensaje ||
+            data.message ||
+            'No fue posible consultar las reseñas del negocio.'
+        );
+
+        error.status = response.status;
+        error.codigo = data.codigo;
+
+        throw error;
+    }
+
+    return data.resenas || [];
+};
+

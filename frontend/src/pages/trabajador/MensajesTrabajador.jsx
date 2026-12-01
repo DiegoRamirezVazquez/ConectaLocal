@@ -107,16 +107,6 @@ const MensajesTrabajador = () => {
                         <h1>Mensajería</h1>
                     </div>
 
-                    <button
-                        type="button"
-                        className="mensajes-recargar"
-                        onClick={cargarConversaciones}
-                        disabled={cargando}
-                        title="Actualizar conversaciones"
-                    >
-                        <RefreshCw size={18} />
-                        Actualizar
-                    </button>
                 </header>
 
                 {error && (
@@ -167,10 +157,6 @@ const MensajesTrabajador = () => {
                     </div>
                 )}
 
-                <footer className="td-pie">
-                    <span>ConectaLocal © 2026</span>
-                    <span>Conecta con lo mejor de tu comunidad.</span>
-                </footer>
             </main>
         </div>
     );

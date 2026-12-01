@@ -1,4 +1,3 @@
-
 const supabaseAdmin = require('../config/supabaseAdmin');
 
 // CONSULTAR TODAS LAS RESEÑAS DE UN NEGOCIO.
@@ -44,7 +43,7 @@ const obtenerResenasNegocio = async (negocioId) => {
 };
 
 
- // CONSULTAR EL MURO GENERAL DE RESEÑAS DE TODOS LOS NEGOCIOS.
+// CONSULTAR EL MURO GENERAL DE RESEÑAS DE TODOS LOS NEGOCIOS.
 const obtenerMuroResenas = async () => {
     const { data, error } = await supabaseAdmin
         .from('resenas')
@@ -121,6 +120,7 @@ const obtenerResenasDestacadas = async (negocioId) => {
     };
 };
 
+
 // VERIFICAR QUE EL NEGOCIO EXISTA.
 const verificarNegocio = async (negocioId) => {
     const { data, error } = await supabaseAdmin
@@ -142,6 +142,7 @@ const verificarNegocio = async (negocioId) => {
 
     return data;
 };
+
 
 // VALIDAR QUE EL USUARIO PUEDA PUBLICAR RESEÑAS.
 const verificarPermisoResena = async (negocioId, perfilId) => {
@@ -176,6 +177,7 @@ const verificarPermisoResena = async (negocioId, perfilId) => {
 
     return negocio;
 };
+
 
 // CREAR UNA RESEÑA.
 const crearResena = async (
@@ -242,6 +244,7 @@ const crearResena = async (
     return data;
 };
 
+
 // ACTUALIZAR UNA RESEÑA PROPIA.
 const actualizarResena = async (
     resenaId,
@@ -284,6 +287,7 @@ const actualizarResena = async (
     return data;
 };
 
+
 // ELIMINAR UNA RESEÑA PROPIA.
 const eliminarResena = async (resenaId, perfilId) => {
     const { data, error } = await supabaseAdmin
@@ -309,6 +313,7 @@ const eliminarResena = async (resenaId, perfilId) => {
 
     return data;
 };
+
 
 // CONSULTAR LA RESEÑA DEL USUARIO EN UN NEGOCIO.
 const obtenerResenaPropia = async (negocioId, perfilId) => {
@@ -412,6 +417,102 @@ const crearReporteResena = async (
 };
 
 
+// CONSULTAR RESUMEN DE RESEÑAS DE TODOS LOS NEGOCIOS DEL TRABAJADOR.
+const obtenerResumenResenasTrabajador = async (perfilId) => {
+
+    // CONSULTAR EXCLUSIVAMENTE LOS NEGOCIOS DEL TRABAJADOR.
+    const { data: negocios, error: errorNegocios } =
+        await supabaseAdmin
+            .from('negocios')
+            .select('id, nombre, foto_principal_url')
+            .eq('propietario_id', perfilId)
+            .order('creado_en', { ascending: false });
+
+    if (errorNegocios) {
+        console.error(
+            'Error al consultar negocios del trabajador:',
+            errorNegocios.message
+        );
+
+        throw new Error('No fue posible consultar tus negocios.');
+    }
+
+    const listaNegocios = negocios || [];
+
+    // SI NO TIENE NEGOCIOS, DEVOLVER UNA LISTA VACÍA.
+    if (listaNegocios.length === 0) {
+        return [];
+    }
+
+    // OBTENER LOS ID DE LOS NEGOCIOS.
+    const negociosIds = listaNegocios.map(
+        negocio => negocio.id
+    );
+
+    // CONSULTAR LAS RESEÑAS DE ESOS NEGOCIOS.
+    const { data: resenas, error: errorResenas } =
+        await supabaseAdmin
+            .from('resenas')
+            .select('negocio_id, estrellas')
+            .in('negocio_id', negociosIds);
+
+    if (errorResenas) {
+        console.error(
+            'Error al consultar reseñas del trabajador:',
+            errorResenas.message
+        );
+
+        throw new Error('No fue posible consultar las reseñas.');
+    }
+
+    const listaResenas = resenas || [];
+
+    // GENERAR LAS ESTADÍSTICAS INDIVIDUALES DE CADA NEGOCIO.
+    return listaNegocios.map(negocio => {
+
+        const resenasNegocio = listaResenas.filter(
+            resena => resena.negocio_id === negocio.id
+        );
+
+        const total = resenasNegocio.length;
+
+        const promedio = total
+            ? Number((
+                resenasNegocio.reduce(
+                    (suma, resena) => suma + resena.estrellas,
+                    0
+                ) / total
+            ).toFixed(1))
+            : 0;
+
+        const cincoEstrellas = resenasNegocio.filter(
+            resena => resena.estrellas === 5
+        ).length;
+
+        const dosACuatroEstrellas = resenasNegocio.filter(
+            resena =>
+                resena.estrellas >= 2 &&
+                resena.estrellas <= 4
+        ).length;
+
+        const unaEstrella = resenasNegocio.filter(
+            resena => resena.estrellas === 1
+        ).length;
+
+        return {
+            id: negocio.id,
+            nombre: negocio.nombre,
+            foto_principal_url: negocio.foto_principal_url,
+            calificacion_promedio: promedio,
+            total_resenas: total,
+            resenas_5_estrellas: cincoEstrellas,
+            resenas_2_4_estrellas: dosACuatroEstrellas,
+            resenas_1_estrella: unaEstrella
+        };
+    });
+};
+
+
 module.exports = {
     obtenerResenasNegocio,
     obtenerMuroResenas,
@@ -420,5 +521,6 @@ module.exports = {
     actualizarResena,
     eliminarResena,
     obtenerResenaPropia,
-    crearReporteResena
+    crearReporteResena,
+    obtenerResumenResenasTrabajador
 };

@@ -1,0 +1,612 @@
+
+/* =========================================
+   VARIABLES Y ESTRUCTURA GENERAL
+========================================= */
+
+.dr-layout {
+    --cl-suave: #E3EFEB;
+    --cl-principal: #1B484C;
+    --cl-texto: #243047;
+    --cl-texto-secundario: #778397;
+    --cl-borde: #e7ecf1;
+    --cl-blanco: #ffffff;
+
+    display: flex;
+    min-height: 100vh;
+    min-width: 0;
+    background: #f5f7fa;
+}
+
+.dr-main {
+    flex: 1;
+    min-width: 0;
+    padding: 38px 42px;
+    color: var(--cl-texto);
+    box-sizing: border-box;
+}
+
+/* =========================================
+   VOLVER
+========================================= */
+
+.dr-volver {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 28px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: var(--cl-principal);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.dr-volver:hover {
+    color: #32696b;
+}
+
+/* =========================================
+   ENCABEZADO
+========================================= */
+
+.dr-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.dr-negocio-info {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    min-width: 0;
+}
+
+.dr-negocio-foto {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 76px;
+    height: 76px;
+    overflow: hidden;
+    border-radius: 15px;
+    background: var(--cl-suave);
+    color: var(--cl-principal);
+}
+
+.dr-negocio-foto img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.dr-eyebrow {
+    color: var(--cl-principal);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.dr-header h1 {
+    margin: 7px 0;
+    color: #17253b;
+    font-size: 29px;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+}
+
+.dr-header p {
+    margin: 0;
+    color: var(--cl-texto-secundario);
+    font-size: 13px;
+}
+
+.dr-actualizar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 16px;
+    border: 1px solid #dce4eb;
+    border-radius: 10px;
+    background: var(--cl-blanco);
+    color: var(--cl-principal);
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.dr-actualizar:hover {
+    background: var(--cl-suave);
+    border-color: var(--cl-suave);
+}
+
+.dr-actualizar:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* =========================================
+   RESUMEN
+========================================= */
+
+.dr-resumen {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 17px;
+    margin-bottom: 35px;
+}
+
+.dr-resumen-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    min-width: 0;
+    padding: 22px;
+    border: 1px solid var(--cl-borde);
+    border-radius: 14px;
+    background: var(--cl-blanco);
+    color: var(--cl-principal);
+    box-shadow: 0 4px 15px rgba(31, 45, 61, 0.035);
+}
+
+.dr-resumen-card strong {
+    display: block;
+    color: #1b2a40;
+    font-size: 27px;
+    font-weight: 800;
+}
+
+.dr-resumen-card span {
+    color: var(--cl-texto-secundario);
+    font-size: 12px;
+}
+
+/* =========================================
+   TÍTULO DE SECCIÓN
+========================================= */
+
+.dr-seccion-titulo {
+    margin-bottom: 20px;
+}
+
+.dr-seccion-titulo h2 {
+    margin: 0 0 7px;
+    color: #1c2b40;
+    font-size: 21px;
+    font-weight: 800;
+}
+
+.dr-seccion-titulo p {
+    margin: 0;
+    color: var(--cl-texto-secundario);
+    font-size: 13px;
+}
+
+/* =========================================
+   LISTA DE RESEÑAS
+========================================= */
+
+.dr-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-width: 0;
+}
+
+.dr-resena-card {
+    min-width: 0;
+    padding: 22px;
+    border: 1px solid var(--cl-borde);
+    border-radius: 15px;
+    background: var(--cl-blanco);
+    box-shadow: 0 4px 15px rgba(31, 45, 61, 0.035);
+}
+
+.dr-resena-top {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    min-width: 0;
+}
+
+.dr-usuario-icono {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 43px;
+    height: 43px;
+    border-radius: 50%;
+    background: var(--cl-suave);
+    color: var(--cl-principal);
+}
+
+.dr-resena-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    flex: 1;
+    min-width: 0;
+}
+
+.dr-resena-meta strong {
+    color: #27364b;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.dr-resena-meta span {
+    color: #778397;
+    font-size: 12px;
+}
+
+/* =========================================
+   ESTRELLAS
+========================================= */
+
+.dr-estrellas {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+}
+
+.dr-estrella-activa {
+    color: #f2b63d;
+}
+
+.dr-estrella-inactiva {
+    color: #dce2e9;
+}
+
+/* =========================================
+   COMENTARIOS
+========================================= */
+
+.dr-comentario {
+    margin-top: 19px;
+    padding-top: 16px;
+    border-top: 1px solid #edf0f4;
+}
+
+.dr-comentario p {
+    margin: 0;
+    color: #526176;
+    font-size: 14px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.dr-comentario .dr-sin-comentario {
+    color: #778397;
+    font-style: italic;
+}
+
+.dr-editada {
+    display: inline-block;
+    margin-top: 12px;
+    color: #778397;
+    font-size: 11px;
+}
+
+/* =========================================
+   ESTADOS DE CARGA Y ERROR
+========================================= */
+
+.dr-estado {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 250px;
+    padding: 30px;
+    border: 1px dashed #dce4eb;
+    border-radius: 15px;
+    background: var(--cl-blanco);
+    color: #778397;
+    text-align: center;
+}
+
+.dr-estado > svg {
+    margin-bottom: 12px;
+    color: var(--cl-principal);
+}
+
+.dr-estado h3 {
+    margin: 5px 0 8px;
+    color: #304057;
+}
+
+.dr-estado p {
+    max-width: 430px;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.dr-error > svg {
+    color: #df6666;
+}
+
+.dr-error button {
+    margin-top: 12px;
+    padding: 11px 17px;
+    border: none;
+    border-radius: 9px;
+    background: var(--cl-principal);
+    color: #ffffff;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.dr-error button:hover {
+    background: #32696b;
+}
+
+/* =========================================
+   ANIMACIÓN
+========================================= */
+
+.dr-girando {
+    animation: dr-giro 1s linear infinite;
+}
+
+@keyframes dr-giro {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* =========================================
+   RESPONSIVE - LAPTOP
+========================================= */
+
+@media (max-width: 1100px) {
+    .dr-main {
+        padding: 30px;
+    }
+
+    .dr-header h1 {
+        font-size: 26px;
+    }
+
+    .dr-resumen {
+        gap: 14px;
+    }
+
+    .dr-resumen-card {
+        padding: 18px;
+    }
+}
+
+/* =========================================
+   RESPONSIVE - TABLETS
+========================================= */
+
+@media (max-width: 900px) {
+    .dr-layout {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        min-width: 0;
+        overflow-x: clip;
+    }
+
+    .dr-main {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+        padding: 25px 20px;
+    }
+
+    .dr-volver {
+        margin-bottom: 22px;
+    }
+
+    .dr-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 16px;
+        margin-bottom: 25px;
+    }
+
+    .dr-negocio-info {
+        width: 100%;
+        gap: 13px;
+    }
+
+    .dr-negocio-foto {
+        width: 65px;
+        height: 65px;
+    }
+
+    .dr-header h1 {
+        font-size: 24px;
+    }
+
+    .dr-header p {
+        font-size: 12px;
+    }
+
+    .dr-actualizar {
+        width: 100%;
+    }
+
+    .dr-resumen {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        margin-bottom: 28px;
+    }
+
+    .dr-resumen-card {
+        gap: 10px;
+        padding: 16px;
+    }
+
+    .dr-resumen-card strong {
+        font-size: 23px;
+    }
+
+    .dr-seccion-titulo h2 {
+        font-size: 19px;
+    }
+
+    .dr-resena-card {
+        padding: 18px;
+    }
+
+    .dr-resena-top {
+        flex-wrap: wrap;
+    }
+
+    .dr-resena-meta {
+        min-width: 0;
+    }
+
+    .dr-calificacion {
+        width: 100%;
+        padding-left: 56px;
+    }
+}
+
+/* =========================================
+   RESPONSIVE - CELULARES
+========================================= */
+
+@media (max-width: 560px) {
+    .dr-main {
+        padding: 20px 14px;
+    }
+
+    .dr-header h1 {
+        font-size: 21px;
+    }
+
+    .dr-eyebrow {
+        font-size: 10px;
+    }
+
+    .dr-negocio-foto {
+        width: 56px;
+        height: 56px;
+        border-radius: 12px;
+    }
+
+    .dr-resumen {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .dr-resumen-card {
+        padding: 15px;
+    }
+
+    .dr-resumen-card strong {
+        font-size: 22px;
+    }
+
+    .dr-seccion-titulo {
+        margin-bottom: 16px;
+    }
+
+    .dr-seccion-titulo h2 {
+        font-size: 18px;
+    }
+
+    .dr-resena-card {
+        padding: 15px;
+        border-radius: 12px;
+    }
+
+    .dr-resena-top {
+        gap: 10px;
+    }
+
+    .dr-usuario-icono {
+        width: 38px;
+        height: 38px;
+    }
+
+    .dr-resena-meta strong {
+        font-size: 13px;
+    }
+
+    .dr-resena-meta span {
+        font-size: 11px;
+    }
+
+    .dr-calificacion {
+        padding-left: 48px;
+    }
+
+    .dr-estrellas {
+        flex-wrap: wrap;
+    }
+
+    .dr-comentario {
+        margin-top: 15px;
+        padding-top: 13px;
+    }
+
+    .dr-comentario p {
+        font-size: 13px;
+    }
+
+    .dr-estado {
+        min-height: 220px;
+        padding: 22px 15px;
+    }
+}
+
+/* =========================================
+   RESPONSIVE - CELULARES PEQUEÑOS
+========================================= */
+
+@media (max-width: 360px) {
+    .dr-main {
+        padding: 18px 11px;
+    }
+
+    .dr-header h1 {
+        font-size: 19px;
+    }
+
+    .dr-negocio-info {
+        gap: 10px;
+    }
+
+    .dr-resena-card {
+        padding: 13px;
+    }
+
+    .dr-calificacion {
+        padding-left: 0;
+    }
+
+    .dr-resumen-card strong {
+        font-size: 20px;
+    }
+}
+
+/* =========================================
+   ACCESIBILIDAD
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .dr-girando {
+        animation: none;
+    }
+
+    .dr-volver,
+    .dr-actualizar,
+    .dr-error button {
+        transition: none;
+    }
+}

@@ -6,7 +6,8 @@ const {
     eliminarResena,
     obtenerResenaPropia,
     obtenerMuroResenas,
-    crearReporteResena
+    crearReporteResena,
+    obtenerResumenResenasTrabajador
 } = require('../services/resenasService');
 
 // CONSULTAR TODAS LAS RESEÑAS DE UN NEGOCIO.
@@ -411,6 +412,37 @@ const reportarResena = async (req, res) => {
     }
 };
 
+// CONSULTAR RESUMEN DE RESEÑAS DE LOS NEGOCIOS DEL TRABAJADOR.
+const consultarResumenResenasTrabajador = async (req, res) => {
+    try {
+        const perfilId = req.usuario.id;
+
+        const negocios = await obtenerResumenResenasTrabajador(
+            perfilId
+        );
+
+        return res.status(200).json({
+            success: true,
+            mensaje: 'Resumen de reseñas recuperado correctamente.',
+            total_negocios: negocios.length,
+            negocios
+        });
+
+    } catch (error) {
+        console.error(
+            'Error al consultar resumen de reseñas del trabajador:',
+            error
+        );
+
+        return res.status(500).json({
+            success: false,
+            codigo: 'ERROR_CONSULTAR_RESUMEN_RESENAS_TRABAJADOR',
+            mensaje: 'No fue posible consultar el resumen de tus reseñas.'
+        });
+    }
+};
+
+
 module.exports = {
     consultarResenasNegocio,
     consultarMuroResenas,
@@ -419,5 +451,6 @@ module.exports = {
     publicarResena,
     modificarResena,
     quitarResena,
-    reportarResena
+    reportarResena,
+    consultarResumenResenasTrabajador
 };

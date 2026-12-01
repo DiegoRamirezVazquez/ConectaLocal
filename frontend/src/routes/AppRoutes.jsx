@@ -1,23 +1,33 @@
+
 import { Navigate, Route, Routes } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 
 import Register from '../pages/auth/Register';
 import Login from '../pages/auth/Login';
 
+// PÁGINAS DE TRABAJADOR
 import TrabajadorDashboard from '../pages/trabajador/TrabajadorDashboard';
 import RegistrarActividad from '../pages/trabajador/RegistrarActividad';
 import GaleriaNegocio from '../pages/trabajador/GaleriaNegocio';
+import MensajesTrabajador from '../pages/trabajador/MensajesTrabajador';
+import EditarNegocio from '../pages/trabajador/EditarNegocio';
 
+// PÁGINAS DE ADMINISTRADOR
 import AdministradorDashboard from '../pages/administrador/AdministradorDashboard';
 import DetalleSolicitud from '../pages/administrador/DetalleSolicitud';
 
+// PÁGINAS DE USUARIO
 import InicioUsuario from '../pages/usuario/InicioUsuario';
 import UsuarioLayout from '../components/usuario/UsuarioLayout';
 import Recomendaciones from '../pages/usuario/Recomendaciones';
-import MensajesTrabajador from '../pages/trabajador/MensajesTrabajador';
 import MensajesUsuario from '../pages/usuario/MensajesUsuario';
 import MiPerfil from '../pages/usuario/MiPerfil';
+import HistorialSolicitudes from '../pages/trabajador/HistorialSolicitudes';
+import MiPerfilTrabajador from "../pages/trabajador/MiPerfilTrabajador";
+import ResenasTrabajador from "../pages/trabajador/ResenasTrabajador";
+import DetalleResenasTrabajador from "../pages/trabajador/DetalleResenasTrabajador";
 
+// Determinar la página principal según el rol.
 const getHomePath = (user) => {
     switch (user?.rol) {
         case 'usuario':
@@ -34,6 +44,7 @@ const getHomePath = (user) => {
     }
 };
 
+// Proteger rutas según autenticación y rol.
 const ProtectedRoute = ({ children, allowedRoles }) => {
     const { isAuthenticated, user } = useAuth();
 
@@ -144,6 +155,17 @@ const AppRoutes = () => {
                 }
             />
 
+            {/* EDITAR NEGOCIO */}
+
+            <Route
+                path="/trabajador/negocios/:negocioId/editar"
+                element={
+                    <ProtectedRoute allowedRoles={['trabajador']}>
+                        <EditarNegocio />
+                    </ProtectedRoute>
+                }
+            />
+
             <Route
                 path="/trabajador/mensajes"
                 element={
@@ -182,6 +204,40 @@ const AppRoutes = () => {
                         to={isAuthenticated ? homePath : '/login'}
                         replace
                     />
+                }
+            />
+            <Route
+                path="/trabajador/solicitudes"
+                element={
+                    <ProtectedRoute allowedRoles={['trabajador']}>
+                        <HistorialSolicitudes />
+                    </ProtectedRoute>
+                }
+            />
+            <Route
+                path="/trabajador/perfil"
+                element={
+                    <ProtectedRoute allowedRoles={["trabajador"]}>
+                    <MiPerfilTrabajador />
+                    </ProtectedRoute>
+                }
+                />
+
+            <Route
+                path="/trabajador/resenas"
+                element={
+                    <ProtectedRoute allowedRoles={['trabajador']}>
+                        <ResenasTrabajador />
+                    </ProtectedRoute>
+                }
+            />
+
+            <Route
+                path="/trabajador/resenas/:negocioId"
+                element={
+                    <ProtectedRoute allowedRoles={['trabajador']}>
+                        <DetalleResenasTrabajador />
+                    </ProtectedRoute>
                 }
             />
         </Routes>

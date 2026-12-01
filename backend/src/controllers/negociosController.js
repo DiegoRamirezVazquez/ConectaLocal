@@ -3,7 +3,8 @@ const {
     obtenerNegociosPropios,
     obtenerNegocioPublico,
     actualizarFotoPrincipalNegocio,
-    obtenerNegociosPublicos
+    obtenerNegociosPublicos,
+    actualizarDatosNegocio
 } = require('../services/negociosService');
 
 // CONSULTAR NEGOCIOS DEL TRABAJADOR AUTENTICADO.
@@ -81,6 +82,48 @@ const actualizarFotoPrincipal = async (req, res) => {
 };
 
 
+// ACTUALIZAR LOS DATOS GENERALES DE UN NEGOCIO.
+const actualizarDatos = async (req, res) => {
+    try {
+        const perfilId = req.usuario.id;
+        const { negocioId } = req.params;
+
+        const negocio = await actualizarDatosNegocio(
+            negocioId,
+            perfilId,
+            req.body
+        );
+
+        return res.status(200).json({
+            success: true,
+            mensaje: 'Los datos del negocio se actualizaron correctamente.',
+            negocio
+        });
+
+    } catch (error) {
+        console.error(
+            'Error al actualizar los datos del negocio:',
+            error
+        );
+
+        if (error.codigo === 'NEGOCIO_NO_ENCONTRADO') {
+            return res.status(404).json({
+                success: false,
+                codigo: error.codigo,
+                mensaje: error.message
+            });
+        }
+
+        return res.status(400).json({
+            success: false,
+            codigo: 'ERROR_ACTUALIZAR_NEGOCIO',
+            mensaje: error.message ||
+                'No fue posible actualizar los datos del negocio.'
+        });
+    }
+};
+
+
 
 // CONSULTAR EL PERFIL PÚBLICO DE UN NEGOCIO.
 const consultarNegocioPublico = async (req, res) => {
@@ -145,6 +188,7 @@ const consultarDirectorioPublico = async (req, res) => {
 module.exports = {
     consultarMisNegocios,
     actualizarFotoPrincipal,
+    actualizarDatos,
     consultarNegocioPublico,
     consultarDirectorioPublico
 };

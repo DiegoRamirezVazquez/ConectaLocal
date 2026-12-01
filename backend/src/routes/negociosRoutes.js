@@ -1,4 +1,3 @@
-
 const express = require('express');
 const router = express.Router();
 
@@ -7,7 +6,9 @@ const {
     consultarMisNegocios,
     consultarNegocioPublico,
     actualizarFotoPrincipal,
-    consultarDirectorioPublico
+    consultarDirectorioPublico,
+    actualizarDatos,
+
 } = require('../controllers/negociosController');
 
 // Middleware de autenticación.
@@ -19,6 +20,11 @@ const {
 const {
     subirFotoNegocio
 } = require('../middlewares/subirFotosNegocio');
+
+// Controlador de reseñas.
+const {
+    consultarResumenResenasTrabajador
+} = require('../controllers/resenasController');
 
 
 // CONSULTAR NEGOCIOS DEL TRABAJADOR.
@@ -44,6 +50,20 @@ router.get(
 router.get(
     '/publicos',
     consultarDirectorioPublico
+);
+
+// ACTUALIZAR LOS DATOS GENERALES DE UN NEGOCIO.
+router.patch(
+    '/:negocioId',
+    verificarToken,
+    actualizarDatos
+);
+
+// CONSULTAR RESUMEN DE RESEÑAS DE LOS NEGOCIOS DEL TRABAJADOR.
+router.get(
+    '/trabajador/mis-negocios',
+    verificarToken,
+    consultarResumenResenasTrabajador
 );
 
 module.exports = router;

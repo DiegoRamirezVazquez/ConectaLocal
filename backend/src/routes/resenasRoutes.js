@@ -1,3 +1,4 @@
+
 const express = require('express');
 const router = express.Router();
 
@@ -9,57 +10,65 @@ const {
     publicarResena,
     modificarResena,
     quitarResena,
-    reportarResena
+    reportarResena,
+    consultarResumenResenasTrabajador
 } = require('../controllers/resenasController');
 
 const {
     verificarToken
 } = require('../middlewares/authMiddleware');
 
-// CONSULTAR RESEÑAS DESTACADAS DE UN NEGOCIO.
+// RESUMEN DE RESEÑAS DE LOS NEGOCIOS DEL TRABAJADOR.
+router.get(
+    '/trabajador/mis-negocios',
+    verificarToken,
+    consultarResumenResenasTrabajador
+);
+
+// RESEÑAS DESTACADAS DE UN NEGOCIO.
 router.get(
     '/negocio/:negocioId/destacadas',
     consultarResenasDestacadas
 );
 
-// CONSULTAR TODAS LAS RESEÑAS DE UN NEGOCIO.
+// TODAS LAS RESEÑAS DE UN NEGOCIO.
 router.get(
     '/negocio/:negocioId',
     consultarResenasNegocio
 );
 
-// CONSULTAR LA RESEÑA DEL USUARIO AUTENTICADO.
+// RESEÑA DEL USUARIO AUTENTICADO.
 router.get(
     '/negocio/:negocioId/propia',
     verificarToken,
     consultarResenaPropia
 );
 
-// CONSULTAR EL MURO GENERAL DE RESEÑAS.
+// MURO GENERAL.
 router.get('/muro', consultarMuroResenas);
 
-// PUBLICAR UNA RESEÑA.
+// PUBLICAR RESEÑA.
 router.post(
     '/negocio/:negocioId',
     verificarToken,
     publicarResena
 );
 
-// REPORTAR UNA RESEÑA.
+// REPORTAR RESEÑA.
 router.post(
     '/:resenaId/reportar',
     verificarToken,
     reportarResena
 );
 
-// ACTUALIZAR UNA RESEÑA PROPIA.
+// MODIFICAR RESEÑA.
 router.put(
     '/:resenaId',
     verificarToken,
     modificarResena
 );
 
-// ELIMINAR UNA RESEÑA PROPIA.
+// ELIMINAR RESEÑA.
 router.delete(
     '/:resenaId',
     verificarToken,

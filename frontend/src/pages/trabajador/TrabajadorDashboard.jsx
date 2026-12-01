@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 
 import {
@@ -7,19 +7,22 @@ import {
   ClipboardList,
   Bell,
   MapPin,
-  CheckCircle2,
+  Phone,
+  Mail,
+  Globe,
   Clock3,
+  CheckCircle2,
   XCircle,
   ArrowRight,
   Pencil,
   BriefcaseBusiness,
   Camera,
   MessageCircle,
-  Star,
   PlusCircle
 } from "lucide-react";
 
 import { useAuth } from "../../context/AuthContext";
+import { obtenerConversaciones } from "../../services/mensajesService";
 
 import {
   obtenerMisSolicitudes,
@@ -64,6 +67,8 @@ const TrabajadorDashboard = () => {
 
   const [solicitudes, setSolicitudes] = useState([]);
   const [negocios, setNegocios] = useState([]);
+  const [mensajesNoLeidos, setMensajesNoLeidos] = useState(0);
+  const [loadingMensajes, setLoadingMensajes] = useState(true);
 
   const [loading, setLoading] = useState(true);
   const [loadingNegocios, setLoadingNegocios] = useState(true);
@@ -125,6 +130,53 @@ const TrabajadorDashboard = () => {
 
     cargarDashboard();
   }, []);
+
+  // OBTENER EL TOTAL DE MENSAJES SIN LEER DE TODOS LOS NEGOCIOS.
+  const cargarMensajesNoLeidos = useCallback(async () => {
+    try {
+      const respuesta = await obtenerConversaciones();
+      const listaNegocios = respuesta.negocios || [];
+
+      const total = listaNegocios.reduce((acumulado, negocio) => {
+        const totalNegocio = (negocio.conversaciones || []).reduce(
+          (suma, conversacion) =>
+            suma + Number(conversacion.mensajes_no_leidos || 0),
+          0
+        );
+
+        return acumulado + totalNegocio;
+      }, 0);
+
+      setMensajesNoLeidos(total);
+    } catch (err) {
+      console.error("Error al consultar mensajes sin leer:", err);
+    } finally {
+      setLoadingMensajes(false);
+    }
+  }, []);
+
+  // Cargar el contador y escuchar las actualizaciones de mensajería.
+  // El Sidebar mantiene la única conexión SSE y notifica los mensajes nuevos.
+  useEffect(() => {
+    cargarMensajesNoLeidos();
+
+    const actualizarContador = () => {
+      cargarMensajesNoLeidos();
+    };
+
+    window.addEventListener("mensajes:actualizados", actualizarContador);
+    window.addEventListener("mensajes:leidos", actualizarContador);
+
+    return () => {
+      window.removeEventListener("mensajes:actualizados", actualizarContador);
+      window.removeEventListener("mensajes:leidos", actualizarContador);
+    };
+  }, [cargarMensajesNoLeidos]);
+
+  // Actualizar también al regresar a otra sección del panel.
+  useEffect(() => {
+    cargarMensajesNoLeidos();
+  }, [location.pathname, cargarMensajesNoLeidos]);
 
   const contar = (estado) =>
     solicitudes.filter((s) => s.estado === estado).length;
@@ -194,12 +246,6 @@ const TrabajadorDashboard = () => {
       color: "turquesa"
     },
     {
-      titulo: "Negocios activos",
-      valor: "—",
-      icono: CheckCircle2,
-      color: "verde"
-    },
-    {
       titulo: "Solicitudes pendientes",
       valor: loading ? "—" : contar("pendiente"),
       icono: Clock3,
@@ -213,15 +259,9 @@ const TrabajadorDashboard = () => {
     },
     {
       titulo: "Mensajes sin leer",
-      valor: "—",
+      valor: loadingMensajes ? "—" : mensajesNoLeidos,
       icono: MessageCircle,
       color: "azul"
-    },
-    {
-      titulo: "Calificación promedio",
-      valor: "—",
-      icono: Star,
-      color: "morado"
     }
   ];
 
@@ -241,20 +281,9 @@ const TrabajadorDashboard = () => {
             <h1>¡Bienvenido, {primerNombre}!</h1>
 
             <p>
-              Administra tus negocios, solicitudes y mantente
-              en contacto con tus clientes.
+              Administra tus negocios, solicitudes y comunicate con tus clientes.
             </p>
           </div>
-
-          <button
-            type="button"
-            className="td-notificaciones"
-            aria-label="Notificaciones"
-          >
-            <Bell size={22} />
-            <span />
-          </button>
-
         </header>
 
         {/* TARJETAS DE ESTADÍSTICAS */}
@@ -403,52 +432,81 @@ const TrabajadorDashboard = () => {
 
                     <div className="td-negocio-contenido">
 
-                      <h3>{negocio.nombre}</h3>
-
-                      {negocio.categoria && (
+                      {/* Nombre y categoría */}
+                      <div className="td-negocio-encabezado-card">
+                        <h3>{negocio.nombre || "Negocio sin nombre"}</h3>
 
                         <span className="td-negocio-categoria">
-
                           <IconoCategoria size={14} />
-
-                          {negocio.categoria.nombre}
-
+                          {negocio.categoria?.nombre || "Sin categoría"}
                         </span>
+                      </div>
 
-                      )}
-
+                      {/* Descripción */}
                       <p className="td-negocio-descripcion">
-                        {negocio.descripcion ||
-                          "Sin descripción disponible."}
+                        {negocio.descripcion || "Este negocio aún no tiene una descripción."}
                       </p>
 
-                      <div className="td-negocio-dato">
-                        <MapPin size={16} />
+                      <div className="td-negocio-separador" />
 
-                        <span>
-                          {negocio.direccion ||
-                            "Dirección no especificada"}
-                        </span>
+                      {/* Información de contacto, sin enlaces externos */}
+                      <div className="td-negocio-informacion">
+                        <div className="td-negocio-dato td-dato-completo">
+                          <MapPin size={17} />
+                          <div>
+                            <span className="td-dato-etiqueta">Dirección</span>
+                            <span>{negocio.direccion || "No registrada"}</span>
+                          </div>
+                        </div>
+
+                        <div className="td-negocio-dato">
+                          <Phone size={17} />
+                          <div>
+                            <span className="td-dato-etiqueta">Teléfono</span>
+                            <span>{negocio.telefono || "No registrado"}</span>
+                          </div>
+                        </div>
+
+                        <div className="td-negocio-dato">
+                          <MessageCircle size={17} />
+                          <div>
+                            <span className="td-dato-etiqueta">WhatsApp</span>
+                            <span>{negocio.whatsapp || "No registrado"}</span>
+                          </div>
+                        </div>
+
+                        <div className="td-negocio-dato td-dato-completo">
+                          <Mail size={17} />
+                          <div>
+                            <span className="td-dato-etiqueta">Correo electrónico</span>
+                            <span>{negocio.email || "No registrado"}</span>
+                          </div>
+                        </div>
+
+                        <div className="td-negocio-dato">
+                          <Globe size={17} />
+                          <div>
+                            <span className="td-dato-etiqueta">Sitio web</span>
+                            <span>{negocio.sitio_web || "No registrado"}</span>
+                          </div>
+                        </div>
+
+                        <div className="td-negocio-dato">
+                          <Clock3 size={17} />
+                          <div>
+                            <span className="td-dato-etiqueta">Horario de atención</span>
+                            <span>{negocio.horario || "No especificado"}</span>
+                          </div>
+                        </div>
                       </div>
 
-                      <div className="td-negocio-dato">
-                        <Store size={16} />
-
-                        <span>
-                          {negocio.telefono ||
-                            "Sin teléfono registrado"}
-                        </span>
-                      </div>
-
+                      {/* Acciones */}
                       <div className="td-negocio-acciones">
-
                         <button
                           type="button"
                           className="td-negocio-editar"
                           onClick={() =>
-                            navigate(
-                              `/trabajador/negocios/${negocio.id}/editar`
-                            )
+                            navigate(`/trabajador/negocios/${negocio.id}/editar`)
                           }
                         >
                           <Pencil size={16} />
@@ -459,19 +517,15 @@ const TrabajadorDashboard = () => {
                           type="button"
                           className="td-negocio-administrar"
                           onClick={() =>
-                            navigate(
-                              `/trabajador/negocios/${negocio.id}`
-                            )
+                            navigate(`/trabajador/negocios/${negocio.id}`)
                           }
                         >
-                          Administrar imagenes
+                          Administrar imágenes
                           <ArrowRight size={16} />
                         </button>
-
                       </div>
 
                     </div>
-
                   </article>
                 );
               })}
@@ -504,6 +558,7 @@ const TrabajadorDashboard = () => {
             <button
               type="button"
               className="td-ver-todos"
+              onClick={() => navigate("/trabajador/solicitudes")}
             >
               Ver historial completo
               <ArrowRight size={18} />
@@ -598,12 +653,6 @@ const TrabajadorDashboard = () => {
           )}
 
         </section>
-
-        {/* PIE DE PÁGINA */}
-        <footer className="td-pie">
-          <span>ConectaLocal © 2026</span>
-          <span>Conecta con lo mejor de tu comunidad.</span>
-        </footer>
 
       </main>
 

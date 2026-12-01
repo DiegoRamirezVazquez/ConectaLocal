@@ -310,9 +310,161 @@ const actualizarFotoPrincipalNegocio = async (
     return negocioActualizado;
 };
 
+
+// ACTUALIZAR LOS DATOS GENERALES DE UN NEGOCIO.
+const actualizarDatosNegocio = async (negocioId, perfilId, datos) => {
+    if (!negocioId || !perfilId) {
+        throw new Error('Faltan datos para actualizar el negocio.');
+    }
+
+    if (!datos || typeof datos !== 'object' || Array.isArray(datos)) {
+        throw new Error('Los datos enviados no son válidos.');
+    }
+
+    // Solo se permite modificar estos campos.
+    const camposTexto = [
+        'nombre',
+        'descripcion',
+        'direccion',
+        'telefono',
+        'whatsapp',
+        'email',
+        'sitio_web',
+        'horario'
+    ];
+
+    const camposPermitidos = [
+        ...camposTexto,
+        'lat',
+        'lng'
+    ];
+
+    const datosActualizados = {};
+
+    // Validar y preparar los campos de texto.
+    camposTexto.forEach((campo) => {
+        if (Object.prototype.hasOwnProperty.call(datos, campo)) {
+            const valor = datos[campo];
+
+            if (
+                valor !== null &&
+                typeof valor !== 'string'
+            ) {
+                throw new Error(`El campo ${campo} debe ser texto.`);
+            }
+
+            datosActualizados[campo] =
+                typeof valor === 'string'
+                    ? valor.trim() || null
+                    : null;
+        }
+    });
+
+    // El nombre no puede quedar vacío.
+    if (
+        Object.prototype.hasOwnProperty.call(datosActualizados, 'nombre') &&
+        !datosActualizados.nombre
+    ) {
+        throw new Error('El nombre del negocio es obligatorio.');
+    }
+
+    // Validar las coordenadas.
+    ['lat', 'lng'].forEach((campo) => {
+        if (Object.prototype.hasOwnProperty.call(datos, campo)) {
+            const valor = datos[campo];
+
+            if (valor === null || valor === '') {
+                datosActualizados[campo] = null;
+                return;
+            }
+
+            const numero = Number(valor);
+
+            if (!Number.isFinite(numero)) {
+                throw new Error(`La coordenada ${campo} no es válida.`);
+            }
+
+            if (campo === 'lat' && (numero < -90 || numero > 90)) {
+                throw new Error('La latitud debe estar entre -90 y 90.');
+            }
+
+            if (campo === 'lng' && (numero < -180 || numero > 180)) {
+                throw new Error('La longitud debe estar entre -180 y 180.');
+            }
+
+            datosActualizados[campo] = numero;
+        }
+    });
+
+    // Rechazar campos que no están autorizados.
+    const camposRecibidos = Object.keys(datos);
+
+    const campoNoPermitido = camposRecibidos.find(
+        (campo) => !camposPermitidos.includes(campo)
+    );
+
+    if (campoNoPermitido) {
+        throw new Error(`No está permitido modificar el campo ${campoNoPermitido}.`);
+    }
+
+    if (Object.keys(datosActualizados).length === 0) {
+        throw new Error('No se recibieron datos para actualizar.');
+    }
+
+    // Verificar que el negocio pertenezca al trabajador.
+    const { data: negocioExistente, error: errorConsulta } =
+        await supabaseAdmin
+            .from('negocios')
+            .select('id')
+            .eq('id', negocioId)
+            .eq('propietario_id', perfilId)
+            .maybeSingle();
+
+    if (errorConsulta) {
+        console.error(
+            'Error al verificar el negocio:',
+            errorConsulta.message
+        );
+
+        throw new Error('No fue posible verificar el negocio.');
+    }
+
+    if (!negocioExistente) {
+        const error = new Error(
+            'El negocio no existe o no te pertenece.'
+        );
+
+        error.codigo = 'NEGOCIO_NO_ENCONTRADO';
+        throw error;
+    }
+
+    // Actualizar únicamente los campos permitidos.
+    const { data: negocioActualizado, error: errorActualizacion } =
+        await supabaseAdmin
+            .from('negocios')
+            .update(datosActualizados)
+            .eq('id', negocioId)
+            .eq('propietario_id', perfilId)
+            .select(CAMPOS_NEGOCIO)
+            .maybeSingle();
+
+    if (errorActualizacion || !negocioActualizado) {
+        console.error(
+            'Error al actualizar los datos del negocio:',
+            errorActualizacion?.message
+        );
+
+        throw new Error('No fue posible guardar los cambios del negocio.');
+    }
+
+    return negocioActualizado;
+};
+
+
 module.exports = {
     obtenerNegociosPropios,
     obtenerNegocioPublico,
     obtenerNegociosPublicos,
-    actualizarFotoPrincipalNegocio
+    actualizarFotoPrincipalNegocio,
+    actualizarDatosNegocio
 };

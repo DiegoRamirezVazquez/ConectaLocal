@@ -1,0 +1,614 @@
+
+@import "../../styles/tema.css";
+
+/* =========================================
+   SIDEBAR ADMINISTRADOR
+========================================= */
+
+.admin-sidebar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
+    display: flex;
+    flex: 0 0 268px;
+    flex-direction: column;
+
+    width: 268px;
+    min-width: 268px;
+    height: 100vh;
+    height: 100dvh;
+
+    box-sizing: border-box;
+    padding: 27px 17px 19px;
+    gap: 0;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    background:
+        radial-gradient(
+            circle at 10% 5%,
+            rgba(245, 184, 61, 0.10),
+            transparent 28%
+        ),
+        radial-gradient(
+            circle at 100% 70%,
+            rgba(255, 255, 255, 0.055),
+            transparent 35%
+        ),
+        repeating-linear-gradient(
+            0deg,
+            rgba(255, 255, 255, 0.025) 0 1px,
+            transparent 1px 65px
+        ),
+        repeating-linear-gradient(
+            90deg,
+            rgba(255, 255, 255, 0.025) 0 1px,
+            transparent 1px 65px
+        ),
+        linear-gradient(
+            155deg,
+            #12575b 0%,
+            var(--cl-teal) 50%,
+            #093b3f 100%
+        );
+
+    color: #fff;
+    box-shadow: 5px 0 25px rgba(10, 45, 47, 0.08);
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255,255,255,.22) transparent;
+}
+
+.admin-sidebar::-webkit-scrollbar {
+    width: 5px;
+}
+
+.admin-sidebar::-webkit-scrollbar-thumb {
+    border-radius: 10px;
+    background: rgba(255,255,255,.22);
+}
+
+/* =========================================
+   MARCA
+========================================= */
+
+.admin-sidebar-marca {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    min-width: 0;
+    margin-bottom: 30px;
+
+    color: #fff;
+    text-decoration: none;
+}
+
+.admin-logo {
+    display: grid;
+    flex: 0 0 46px;
+    place-items: center;
+
+    width: 46px;
+    height: 46px;
+
+    border: 1px solid rgba(255,255,255,.35);
+    border-radius: 14px;
+
+    background: linear-gradient(145deg, #ffcf66, var(--cl-oro));
+    color: var(--cl-teal-oscuro);
+
+    box-shadow: 0 5px 15px rgba(0,0,0,.13);
+}
+
+.admin-marca-texto {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.admin-marca-texto strong {
+    color: #fff;
+    font-family: var(--cl-fuente-titulo);
+    font-size: 1.22rem;
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    white-space: nowrap;
+}
+
+.admin-marca-texto small {
+    color: #c0dcd7;
+    font-size: .76rem;
+    font-weight: 500;
+    letter-spacing: .015em;
+}
+
+/* =========================================
+   PERFIL ADMINISTRADOR
+========================================= */
+
+.admin-sidebar-perfil {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    gap: 11px;
+
+    min-width: 0;
+    margin-bottom: 31px;
+    padding: 14px 12px;
+
+    border: 1px solid rgba(255,255,255,.13);
+    border-radius: 15px;
+
+    background: rgba(255,255,255,.085);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.04);
+}
+
+.admin-avatar {
+    display: grid;
+    flex: 0 0 43px;
+    place-items: center;
+
+    width: 43px;
+    height: 43px;
+
+    border: 2px solid rgba(255,255,255,.45);
+    border-radius: 50%;
+
+    background: var(--cl-oro);
+    color: var(--cl-teal-oscuro);
+}
+
+.admin-perfil-texto {
+    display: flex;
+    min-width: 0;
+    flex: 1;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.admin-perfil-texto strong {
+    overflow: hidden;
+    color: #fff;
+    font-size: .88rem;
+    font-weight: 700;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.admin-perfil-texto span {
+    color: #b9d7d1;
+    font-size: .73rem;
+}
+
+.admin-perfil-indicador {
+    flex: 0 0 8px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #8bd4a2;
+    box-shadow: 0 0 0 4px rgba(139,212,162,.12);
+}
+
+/* =========================================
+   ETIQUETAS DE SECCIÓN
+========================================= */
+
+.admin-sidebar-etiqueta {
+    display: block;
+    margin: 0 0 12px 11px;
+
+    color: #a9cec7;
+    font-size: .68rem;
+    font-weight: 800;
+    letter-spacing: .12em;
+}
+
+/* =========================================
+   NAVEGACIÓN
+========================================= */
+
+.admin-sidebar-seccion {
+    display: flex;
+    flex-direction: column;
+}
+
+.admin-sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.admin-nav-link {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    width: 100%;
+    min-height: 49px;
+
+    box-sizing: border-box;
+    padding: 11px 13px;
+
+    border: 1px solid transparent;
+    border-radius: 12px;
+
+    background: transparent;
+    color: #d5e8e4;
+
+    font-family: var(--cl-fuente-texto);
+    font-size: .91rem;
+    font-weight: 550;
+
+    text-decoration: none;
+
+    transition:
+        background .2s ease,
+        color .2s ease,
+        border-color .2s ease,
+        transform .2s ease;
+}
+
+.admin-nav-link > svg:first-child {
+    flex: none;
+    opacity: .92;
+}
+
+.admin-nav-link span {
+    flex: 1;
+}
+
+.admin-nav-link:hover {
+    border-color: rgba(255,255,255,.09);
+    background: rgba(255,255,255,.09);
+    color: #fff;
+    transform: translateX(2px);
+}
+
+.admin-nav-link.activo {
+    border-color: rgba(255,255,255,.55);
+    background: #fff;
+    color: var(--cl-teal-oscuro);
+    font-weight: 750;
+    box-shadow: 0 5px 15px rgba(0,0,0,.10);
+}
+
+.admin-nav-link.activo > svg:first-child {
+    color: var(--cl-teal);
+}
+
+.admin-nav-flecha {
+    flex: none;
+    opacity: 0;
+    transform: translateX(-4px);
+    transition: opacity .2s ease, transform .2s ease;
+}
+
+.admin-nav-link:hover .admin-nav-flecha,
+.admin-nav-link.activo .admin-nav-flecha {
+    opacity: .8;
+    transform: translateX(0);
+}
+
+.admin-nav-link:focus-visible {
+    outline: 3px solid var(--cl-oro);
+    outline-offset: 3px;
+}
+
+/* =========================================
+   CUENTA Y CERRAR SESIÓN
+========================================= */
+
+.admin-sidebar-cuenta {
+    margin-top: auto;
+    padding-top: 25px;
+}
+
+.admin-sidebar-cuenta .admin-sidebar-etiqueta {
+    margin-bottom: 11px;
+}
+
+.admin-sidebar-logout {
+    width: 100%;
+}
+
+.admin-sidebar .admin-sidebar-logout button {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 12px;
+
+    width: 100%;
+    min-height: 47px;
+
+    box-sizing: border-box;
+    padding: 11px 14px;
+
+    border: 1px solid rgba(255,255,255,.22);
+    border-radius: 12px;
+
+    background: rgba(255,255,255,.045);
+    color: #f0f7f5;
+
+    font-family: var(--cl-fuente-texto);
+    font-size: .89rem;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition:
+        background .2s ease,
+        border-color .2s ease,
+        color .2s ease;
+}
+
+.admin-sidebar .admin-sidebar-logout button:hover {
+    border-color: rgba(245,184,61,.65);
+    background: rgba(245,184,61,.12);
+    color: #ffcf66;
+}
+
+.admin-sidebar .admin-sidebar-logout button:focus-visible {
+    outline: 3px solid var(--cl-oro);
+    outline-offset: 3px;
+}
+
+/* =========================================
+   PIE DEL SIDEBAR
+========================================= */
+
+.admin-sidebar-footer {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    margin-top: 22px;
+    padding: 15px 5px 0;
+
+    border-top: 1px solid rgba(255,255,255,.13);
+
+    color: #a9cec7;
+    font-size: .68rem;
+    font-weight: 500;
+}
+
+.admin-footer-punto {
+    flex: 0 0 6px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--cl-oro);
+}
+
+/* =========================================
+   ENCABEZADO MÓVIL
+========================================= */
+
+.admin-mobile-header {
+    display: none;
+}
+
+.admin-mobile-marca {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    color: var(--cl-teal-oscuro);
+    font-family: var(--cl-fuente-titulo);
+    font-size: 1.12rem;
+    font-weight: 800;
+    letter-spacing: -.025em;
+    text-decoration: none;
+}
+
+.admin-mobile-logo {
+    display: grid;
+    place-items: center;
+
+    width: 34px;
+    height: 34px;
+
+    border-radius: 10px;
+    background: var(--cl-oro);
+    color: var(--cl-teal-oscuro);
+}
+
+.admin-mobile-etiqueta {
+    margin-left: auto;
+    padding: 5px 9px;
+
+    border-radius: 7px;
+    background: var(--cl-teal-claro);
+    color: var(--cl-teal);
+    font-size: .66rem;
+    font-weight: 800;
+    letter-spacing: .08em;
+}
+
+.admin-mobile-toggle {
+    display: none;
+}
+
+.admin-sidebar-overlay {
+    display: none;
+}
+
+/* =========================================
+   TABLETS Y CELULARES
+========================================= */
+
+@media (max-width: 900px) {
+    .admin-mobile-header {
+        position: sticky;
+        top: 0;
+        z-index: 120;
+
+        display: flex;
+        align-items: center;
+        gap: 13px;
+
+        width: 100%;
+        min-height: 68px;
+
+        box-sizing: border-box;
+        padding: 10px 18px;
+
+        border-bottom: 1px solid var(--cl-borde);
+        background: rgba(255,255,255,.97);
+        box-shadow: 0 3px 15px rgba(20,65,65,.07);
+        backdrop-filter: blur(12px);
+    }
+
+    .admin-mobile-toggle {
+        display: grid;
+        flex: 0 0 42px;
+        place-items: center;
+
+        width: 42px;
+        height: 42px;
+
+        border: 1px solid rgba(14,77,82,.10);
+        border-radius: 11px;
+
+        background: var(--cl-teal-claro);
+        color: var(--cl-teal);
+
+        cursor: pointer;
+        transition: background .2s ease;
+    }
+
+    .admin-mobile-toggle:hover {
+        background: #d4e7e2;
+    }
+
+    .admin-mobile-toggle:focus-visible {
+        outline: 3px solid var(--cl-oro);
+        outline-offset: 2px;
+    }
+
+    .admin-sidebar-overlay {
+        position: fixed;
+        inset: 68px 0 0;
+        z-index: 130;
+
+        display: block;
+
+        width: 100%;
+        height: calc(100dvh - 68px);
+
+        border: 0;
+        background: rgba(5,30,32,.55);
+        backdrop-filter: blur(2px);
+    }
+
+    .admin-sidebar {
+        position: fixed;
+        top: 68px;
+        bottom: 0;
+        left: 0;
+
+        z-index: 140;
+
+        display: flex;
+        flex: none;
+        flex-direction: column;
+
+        width: min(300px, 86vw);
+        min-width: 0;
+        height: calc(100dvh - 68px);
+
+        padding: 23px 17px 19px;
+
+        box-shadow: 15px 0 35px rgba(0,0,0,.20);
+
+        transform: translateX(-105%);
+        visibility: hidden;
+
+        transition:
+            transform .28s ease,
+            visibility .28s ease;
+    }
+
+    .admin-sidebar.admin-sidebar-abierto {
+        transform: translateX(0);
+        visibility: visible;
+    }
+
+    .admin-sidebar > .admin-sidebar-marca {
+        display: none;
+    }
+
+    .admin-sidebar .admin-sidebar-perfil {
+        display: flex;
+    }
+
+    .admin-sidebar .admin-sidebar-nav {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        gap: 6px;
+    }
+
+    .admin-sidebar .admin-nav-link {
+        width: 100%;
+        min-height: 48px;
+        padding: 11px 13px;
+        font-size: .91rem;
+    }
+
+    .admin-sidebar .admin-sidebar-cuenta {
+        width: 100%;
+        margin-top: auto;
+        padding-top: 25px;
+    }
+}
+
+/* =========================================
+   CELULARES PEQUEÑOS
+========================================= */
+
+@media (max-width: 480px) {
+    .admin-mobile-header {
+        min-height: 62px;
+        gap: 11px;
+        padding: 8px 13px;
+    }
+
+    .admin-mobile-marca {
+        font-size: 1.04rem;
+    }
+
+    .admin-mobile-logo {
+        width: 32px;
+        height: 32px;
+    }
+
+    .admin-sidebar-overlay {
+        inset: 62px 0 0;
+        height: calc(100dvh - 62px);
+    }
+
+    .admin-sidebar {
+        top: 62px;
+        width: min(290px, 88vw);
+        height: calc(100dvh - 62px);
+        padding: 20px 15px 17px;
+    }
+}
+
+/* =========================================
+   MOVIMIENTO REDUCIDO
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .admin-sidebar,
+    .admin-nav-link,
+    .admin-nav-flecha,
+    .admin-mobile-toggle {
+        transition: none;
+    }
+}

@@ -1,0 +1,338 @@
+@import "../../styles/tema.css";
+
+/* =========================================
+   DETALLE DE SOLICITUD
+========================================= */
+
+.admin-detalle {
+    max-width: 1800px;
+}
+
+.admin-detalle .admin-header {
+    margin-bottom: 18px;
+}
+
+.admin-volver {
+    margin: 0 0 20px;
+}
+
+.admin-detalle-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 20px;
+}
+
+.admin-detalle-card {
+    min-width: 0;
+    padding: 23px;
+    border: 1px solid var(--cl-borde);
+    border-radius: var(--cl-radio-grande);
+    background: var(--cl-blanco);
+    box-shadow: 0 5px 18px rgba(10,58,62,.04);
+}
+
+.admin-card-titulo {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding-bottom: 16px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid #eaf0ed;
+}
+
+.admin-card-icono {
+    display: grid;
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+    place-items: center;
+    border-radius: 13px;
+    background: var(--cl-teal-claro);
+    color: var(--cl-teal);
+    font-size: 19px;
+}
+
+.admin-card-titulo h2 {
+    margin: 0 0 4px;
+    color: var(--cl-teal-oscuro);
+    font-family: var(--cl-fuente-titulo);
+    font-size: 1.02rem;
+    font-weight: 700;
+}
+
+.admin-card-titulo p {
+    margin: 0;
+    color: #718581;
+    font-size: .78rem;
+    line-height: 1.5;
+}
+
+.admin-dato {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 12px 0;
+    border-bottom: 1px solid #edf2f0;
+}
+
+.admin-dato:last-child { border-bottom: 0; }
+
+.admin-dato > span {
+    color: #718783;
+    font-size: .69rem;
+    font-weight: 800;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+}
+
+.admin-dato > strong,
+.admin-dato > p {
+    margin: 0;
+    color: var(--cl-tinta);
+    font-size: .88rem;
+    font-weight: 600;
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+}
+
+.admin-dato > a,
+.admin-mapa-link {
+    width: fit-content;
+    color: var(--cl-teal);
+    font-size: .86rem;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.admin-dato > a:hover,
+.admin-mapa-link:hover { text-decoration: underline; }
+
+.admin-mapa-link {
+    display: inline-block;
+    margin-top: 14px;
+}
+
+.admin-fotografias-card { grid-column: 1 / -1; }
+
+.admin-fotos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+    gap: 14px;
+}
+
+.admin-foto-item {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 8px;
+    color: var(--cl-suave);
+    font-size: .76rem;
+    font-weight: 600;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+.admin-foto-item img {
+    display: block;
+    width: 100%;
+    height: 165px;
+    border: 1px solid var(--cl-borde);
+    border-radius: 12px;
+    background: var(--cl-teal-claro);
+    object-fit: cover;
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.admin-foto-item:hover img {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 17px rgba(10,58,62,.13);
+}
+
+.admin-sin-fotos {
+    margin: 0;
+    color: var(--cl-suave);
+    font-size: .88rem;
+}
+
+.admin-estado-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.admin-estado-grande {
+    margin: 10px 0;
+    padding: 9px 15px;
+    font-size: .82rem;
+}
+
+.admin-motivo-guardado {
+    width: 100%;
+    margin-top: 12px;
+    padding: 14px;
+    border: 1px solid #f0d8d5;
+    border-radius: 11px;
+    background: var(--cl-rojo-bg);
+}
+
+/* =========================================
+   PANEL DE RESOLUCIÓN
+========================================= */
+
+.admin-revision-panel {
+    margin-top: 22px;
+    padding: 25px;
+    border: 1px solid var(--cl-borde);
+    border-left: 4px solid var(--cl-oro);
+    border-radius: var(--cl-radio-grande);
+    background: #fff;
+    box-shadow: 0 5px 18px rgba(10,58,62,.04);
+}
+
+.admin-revision-panel h2 {
+    margin: 8px 0 6px;
+    color: var(--cl-teal-oscuro);
+    font-family: var(--cl-fuente-titulo);
+    font-size: 1.35rem;
+    font-weight: 700;
+}
+
+.admin-revision-panel > div:first-child > p {
+    max-width: 760px;
+    margin: 0;
+    color: var(--cl-suave);
+    font-size: .88rem;
+    line-height: 1.65;
+}
+
+.admin-acciones-solicitud {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 11px;
+    margin-top: 21px;
+}
+
+.admin-boton-aprobar,
+.admin-boton-rechazar {
+    min-height: 43px;
+    padding: 11px 17px;
+    border: 1px solid transparent;
+    border-radius: 11px;
+    color: #fff;
+    font: inherit;
+    font-size: .88rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform .18s ease, filter .18s ease;
+}
+
+.admin-boton-aprobar { background: var(--cl-verde); }
+.admin-boton-rechazar { background: var(--cl-rojo); }
+
+.admin-boton-aprobar:hover:not(:disabled),
+.admin-boton-rechazar:hover:not(:disabled) {
+    filter: brightness(.94);
+    transform: translateY(-1px);
+}
+
+.admin-boton-aprobar:disabled,
+.admin-boton-rechazar:disabled {
+    opacity: .6;
+    cursor: wait;
+}
+
+.admin-rechazo-form {
+    max-width: 720px;
+    margin-top: 20px;
+    padding: 18px;
+    border: 1px solid #f0d8d5;
+    border-radius: 13px;
+    background: #fffafa;
+}
+
+.admin-rechazo-form label {
+    display: block;
+    margin-bottom: 9px;
+    color: var(--cl-teal-oscuro);
+    font-size: .86rem;
+    font-weight: 800;
+}
+
+.admin-rechazo-form textarea {
+    display: block;
+    width: 100%;
+    min-height: 125px;
+    box-sizing: border-box;
+    padding: 12px 13px;
+    border: 1px solid var(--cl-borde);
+    border-radius: 10px;
+    background: #fff;
+    color: var(--cl-tinta);
+    font: inherit;
+    font-size: .88rem;
+    line-height: 1.55;
+    resize: vertical;
+}
+
+.admin-rechazo-form textarea:focus {
+    border-color: var(--cl-teal);
+    outline: none;
+    box-shadow: var(--cl-anillo);
+}
+
+.admin-rechazo-form > p {
+    margin: 7px 0 13px;
+    color: #718783;
+    font-size: .75rem;
+    text-align: right;
+}
+
+.admin-rechazo-form > div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.admin-rechazo-form button {
+    min-height: 40px;
+    padding: 9px 14px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--cl-rojo);
+    color: #fff;
+    font: inherit;
+    font-size: .84rem;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.admin-rechazo-form button + button {
+    border: 1px solid var(--cl-borde);
+    background: #fff;
+    color: var(--cl-suave);
+}
+
+.admin-rechazo-form button:disabled { opacity: .55; cursor: wait; }
+
+@media (max-width: 900px) {
+    .admin-detalle-grid { grid-template-columns: 1fr; }
+    .admin-fotografias-card { grid-column: auto; }
+}
+
+@media (max-width: 620px) {
+    .admin-detalle-card,
+    .admin-revision-panel { padding: 17px; }
+
+    .admin-card-titulo { align-items: flex-start; }
+    .admin-fotos { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .admin-foto-item img { height: 125px; }
+
+    .admin-acciones-solicitud { flex-direction: column; align-items: stretch; }
+    .admin-boton-aprobar,
+    .admin-boton-rechazar { width: 100%; }
+
+    .admin-rechazo-form { padding: 14px; }
+    .admin-rechazo-form > div { flex-direction: column; }
+    .admin-rechazo-form button { width: 100%; }
+}

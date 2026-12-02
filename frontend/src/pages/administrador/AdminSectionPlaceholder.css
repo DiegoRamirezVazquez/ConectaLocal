@@ -1,0 +1,50 @@
+
+.admin-placeholder-panel {
+    min-height: 360px;
+    padding: 45px 28px;
+    margin-top: 28px;
+    background: #ffffff;
+    border: 1px solid #e6eceb;
+    border-radius: 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    box-shadow: 0 8px 28px rgba(10, 58, 62, 0.04);
+}
+
+.admin-placeholder-icono {
+    width: 76px;
+    height: 76px;
+    border-radius: 22px;
+    background: #e3efec;
+    color: #0e4d52;
+    display: grid;
+    place-items: center;
+    margin-bottom: 22px;
+}
+
+.admin-placeholder-etiqueta {
+    color: #a27a27;
+    background: #fbf4df;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.admin-placeholder-panel h2 {
+    margin: 18px 0 10px;
+    color: #0a3a3e;
+    font-size: 23px;
+}
+
+.admin-placeholder-panel p {
+    max-width: 480px;
+    margin: 0;
+    color: #718080;
+    font-size: 14px;
+    line-height: 1.7;
+}

@@ -37,6 +37,7 @@ const obtenerPublicaciones = async (usuarioId) => {
             creado_en,
             actualizado_en
         `)
+        .eq('visible', true)
         .order('creado_en', { ascending: false });
 
     if (error) {

@@ -1,7 +1,16 @@
 const { createClient } = require('@supabase/supabase-js');
-const { crearSesion, crearTokenCSRF} = require('../services/sessionService');
+
+const {
+    crearSesion,
+    crearTokenCSRF,
+    revocarSesion
+} = require('../services/sessionService');
+
 const supabaseAdmin = require('../config/supabaseAdmin');
-const { revocarSesion } = require('../services/sessionService');
+
+// ======================================================
+// CREAR CLIENTE DE AUTENTICACIÓN
+// ======================================================
 
 const crearClienteAuth = () => {
     const supabaseUrl = process.env.SUPABASE_URL;
@@ -23,7 +32,11 @@ const crearClienteAuth = () => {
     });
 };
 
-// REGISTRO
+
+// ======================================================
+// REGISTRO DE USUARIOS Y TRABAJADORES
+// ======================================================
+
 const register = async (req, res) => {
     try {
         const {
@@ -34,7 +47,7 @@ const register = async (req, res) => {
             telefono
         } = req.body;
 
-        // Validar campos obligatorios
+        // Validar campos obligatorios.
         if (
             typeof nombre !== 'string' ||
             typeof email !== 'string' ||
@@ -50,6 +63,7 @@ const register = async (req, res) => {
         const nombreLimpio = nombre.trim();
         const emailLimpio = email.trim().toLowerCase();
 
+        // Validar nombre.
         if (nombreLimpio.length < 2 || nombreLimpio.length > 100) {
             return res.status(400).json({
                 codigo: 'NOMBRE_INVALIDO',
@@ -57,6 +71,7 @@ const register = async (req, res) => {
             });
         }
 
+        // Validar correo electrónico.
         const emailValido = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailLimpio);
 
         if (!emailValido) {
@@ -66,6 +81,7 @@ const register = async (req, res) => {
             });
         }
 
+        // Validar contraseña.
         if (password.length < 8 || password.length > 72) {
             return res.status(400).json({
                 codigo: 'PASSWORD_INVALIDO',
@@ -73,7 +89,8 @@ const register = async (req, res) => {
             });
         }
 
-        // El registro público nunca puede crear administradores
+        // El registro público solamente permite usuario o trabajador.
+        // Nunca se permite crear administradores desde el registro.
         if (!['usuario', 'trabajador'].includes(rol)) {
             return res.status(400).json({
                 codigo: 'ROL_INVALIDO',
@@ -81,6 +98,7 @@ const register = async (req, res) => {
             });
         }
 
+        // Validar teléfono.
         let telefonoLimpio = null;
 
         if (telefono !== undefined && telefono !== null && telefono !== '') {
@@ -99,7 +117,9 @@ const register = async (req, res) => {
 
         const authClient = crearClienteAuth();
 
-        // Crear cuenta en Supabase Auth
+        // Crear cuenta en Supabase Auth.
+        // El trigger handle_new_user() crea el perfil
+        // y asigna el rol seleccionado durante el registro.
         const { data, error } = await authClient.auth.signUp({
             email: emailLimpio,
             password,
@@ -115,10 +135,12 @@ const register = async (req, res) => {
             }
         });
 
+        // Manejo de errores de Supabase.
         if (error) {
             const errorCode = error.code;
             const errorMessage = error.message?.toLowerCase() || '';
 
+            // Correo ya registrado.
             if (
                 errorCode === 'user_already_exists' ||
                 errorMessage.includes('already registered') ||
@@ -130,21 +152,22 @@ const register = async (req, res) => {
                 });
             }
 
+            // Límite de solicitudes.
             if (
-    error.status === 429 ||
-    errorCode === 'over_request_rate_limit'
-) {
-    console.error('RATE LIMIT SUPABASE REGISTER:', {
-        status: error.status,
-        code: error.code,
-        message: error.message
-    });
+                error.status === 429 ||
+                errorCode === 'over_request_rate_limit'
+            ) {
+                console.error('RATE LIMIT SUPABASE REGISTER:', {
+                    status: error.status,
+                    code: error.code,
+                    message: error.message
+                });
 
-    return res.status(429).json({
-        codigo: 'DEMASIADAS_SOLICITUDES',
-        mensaje: 'Demasiados intentos. Intenta más tarde.'
-    });
-}
+                return res.status(429).json({
+                    codigo: 'DEMASIADAS_SOLICITUDES',
+                    mensaje: 'Demasiados intentos. Intenta más tarde.'
+                });
+            }
 
             console.error('Error de registro en Supabase:', error.message);
 
@@ -154,6 +177,7 @@ const register = async (req, res) => {
             });
         }
 
+        // Verificar que Supabase haya creado la cuenta.
         if (!data.user) {
             return res.status(500).json({
                 codigo: 'ERROR_REGISTRO',
@@ -161,19 +185,18 @@ const register = async (req, res) => {
             });
         }
 
-        // El trigger crea el perfil con rol efectivo usuario.
-        // Si solicitó trabajador, también crea la solicitud pendiente.
+        // El perfil se crea con el rol seleccionado:
+        // usuario o trabajador.
+        // Los trabajadores no necesitan aprobación para acceder a su cuenta.
+        // La aprobación administrativa corresponde al negocio.
         return res.status(201).json({
             mensaje: 'Cuenta creada. Confirma tu correo electrónico para iniciar sesión.',
             confirmacionCorreoRequerida: true,
-            solicitudTrabajador: rol === 'trabajador'
-                ? 'pendiente'
-                : 'no_solicitada',
             perfil: {
                 id: data.user.id,
                 nombre: nombreLimpio,
                 email: emailLimpio,
-                rol: 'usuario',
+                rol: rol,
                 telefono: telefonoLimpio,
                 avatarUrl: null,
                 biografia: null,
@@ -191,13 +214,16 @@ const register = async (req, res) => {
     }
 };
 
-// INICIO DE SESIÓN
 
+// ======================================================
 // INICIO DE SESIÓN
+// ======================================================
+
 const login = async (req, res) => {
     try {
         const { email, password } = req.body;
 
+        // Validar campos.
         if (
             typeof email !== 'string' ||
             typeof password !== 'string' ||
@@ -223,6 +249,7 @@ const login = async (req, res) => {
             const errorCode = authError.code;
             const errorMessage = authError.message?.toLowerCase() || '';
 
+            // Correo sin confirmar.
             if (
                 errorCode === 'email_not_confirmed' ||
                 errorMessage.includes('email not confirmed')
@@ -233,7 +260,8 @@ const login = async (req, res) => {
                 });
             }
 
-           if (
+            // Límite de solicitudes.
+            if (
                 authError.status === 429 ||
                 errorCode === 'over_request_rate_limit'
             ) {
@@ -249,6 +277,7 @@ const login = async (req, res) => {
                 });
             }
 
+            // Credenciales incorrectas.
             if (
                 errorCode === 'invalid_credentials' ||
                 errorMessage.includes('invalid login credentials')
@@ -276,9 +305,8 @@ const login = async (req, res) => {
             });
         }
 
-        // 2. Recuperar el perfil del usuario.
-
-        // 2. Recuperar el perfil del usuario mediante el cliente administrativo.
+        // 2. Recuperar el perfil del usuario desde Supabase.
+        // El rol se obtiene de la tabla perfiles.
         const { data: perfil, error: perfilError } = await supabaseAdmin
             .from('perfiles')
             .select(`
@@ -293,7 +321,6 @@ const login = async (req, res) => {
             `)
             .eq('id', user.id)
             .single();
-
 
         if (perfilError || !perfil) {
             console.error(
@@ -319,7 +346,8 @@ const login = async (req, res) => {
             accessTokenExpiraEn
         });
 
-        // 4. Entregar únicamente el identificador opaco en una cookie.
+        // 4. Entregar únicamente el identificador de sesión
+        // mediante una cookie segura.
         const esProduccion = process.env.NODE_ENV === 'production';
 
         const tiempoRestante = Math.max(
@@ -330,12 +358,13 @@ const login = async (req, res) => {
         res.cookie('app_session', nuevaSesion.identificador, {
             httpOnly: true,
             secure: esProduccion,
-            sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax',
+            sameSite: esProduccion ? 'none' : 'lax',
             path: '/',
             maxAge: tiempoRestante
         });
 
-        // 5. Devolver el perfil, nunca los tokens de Supabase.
+        // 5. Devolver el perfil, incluyendo su rol.
+        // Nunca se devuelven los tokens de Supabase.
         return res.status(200).json({
             success: true,
             message: 'Inicio de sesión exitoso.',
@@ -362,7 +391,10 @@ const login = async (req, res) => {
 };
 
 
+// ======================================================
 // RECUPERAR PERFIL DE LA SESIÓN ACTUAL
+// ======================================================
+
 const me = async (req, res) => {
     try {
         const { data: perfil, error } = await supabaseAdmin
@@ -413,7 +445,10 @@ const me = async (req, res) => {
 };
 
 
- // GENERAR TOKEN CSRF PARA LA SESIÓN ACTUAL
+// ======================================================
+// GENERAR TOKEN CSRF
+// ======================================================
+
 const obtenerTokenCSRF = async (req, res) => {
     try {
         // req.sesionId es proporcionado por verificarToken.
@@ -444,7 +479,10 @@ const obtenerTokenCSRF = async (req, res) => {
 };
 
 
+// ======================================================
 // CERRAR SESIÓN
+// ======================================================
+
 const logout = async (req, res) => {
     try {
         const identificador = req.cookies?.app_session;
@@ -476,12 +514,20 @@ const logout = async (req, res) => {
 };
 
 
+// ======================================================
 // ACTUALIZAR INFORMACIÓN PERSONAL DEL PERFIL
+// ======================================================
+
 const actualizarPerfil = async (req, res) => {
     try {
-        const { nombre, telefono, avatarUrl, biografia } = req.body;
+        const {
+            nombre,
+            telefono,
+            avatarUrl,
+            biografia
+        } = req.body;
 
-        // Solo se aceptan estos cuatro campos.
+        // Validar tipos de datos.
         if (
             typeof nombre !== 'string' ||
             (telefono !== null && telefono !== undefined && typeof telefono !== 'string') ||
@@ -499,6 +545,7 @@ const actualizarPerfil = async (req, res) => {
         const avatarLimpio = avatarUrl?.trim() || null;
         const biografiaLimpia = biografia?.trim() || null;
 
+        // Validar nombre.
         if (nombreLimpio.length < 2 || nombreLimpio.length > 100) {
             return res.status(400).json({
                 codigo: 'NOMBRE_INVALIDO',
@@ -506,6 +553,7 @@ const actualizarPerfil = async (req, res) => {
             });
         }
 
+        // Validar teléfono.
         if (
             telefonoLimpio &&
             !/^[0-9+\-\s]{7,20}$/.test(telefonoLimpio)
@@ -516,6 +564,7 @@ const actualizarPerfil = async (req, res) => {
             });
         }
 
+        // Validar URL del avatar.
         if (avatarLimpio) {
             try {
                 const url = new URL(avatarLimpio);
@@ -523,6 +572,7 @@ const actualizarPerfil = async (req, res) => {
                 if (!['http:', 'https:'].includes(url.protocol)) {
                     throw new Error('Protocolo no permitido');
                 }
+
             } catch {
                 return res.status(400).json({
                     codigo: 'AVATAR_INVALIDO',
@@ -531,6 +581,7 @@ const actualizarPerfil = async (req, res) => {
             }
         }
 
+        // Actualizar únicamente el perfil del usuario autenticado.
         const { data: perfil, error } = await supabaseAdmin
             .from('perfiles')
             .update({
@@ -586,11 +637,18 @@ const actualizarPerfil = async (req, res) => {
 };
 
 
+// ======================================================
 // CAMBIAR CONTRASEÑA
+// ======================================================
+
 const cambiarPassword = async (req, res) => {
     try {
-        const { passwordActual, passwordNueva } = req.body;
+        const {
+            passwordActual,
+            passwordNueva
+        } = req.body;
 
+        // Validar campos.
         if (
             typeof passwordActual !== 'string' ||
             typeof passwordNueva !== 'string' ||
@@ -603,6 +661,7 @@ const cambiarPassword = async (req, res) => {
             });
         }
 
+        // Validar nueva contraseña.
         if (passwordNueva.length < 8 || passwordNueva.length > 72) {
             return res.status(400).json({
                 codigo: 'PASSWORD_INVALIDO',
@@ -663,6 +722,10 @@ const cambiarPassword = async (req, res) => {
     }
 };
 
+
+// ======================================================
+// EXPORTAR CONTROLADORES
+// ======================================================
 
 module.exports = {
     register,

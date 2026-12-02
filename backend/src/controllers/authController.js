@@ -234,20 +234,20 @@ const login = async (req, res) => {
             }
 
            if (
-    error.status === 429 ||
-    errorCode === 'over_request_rate_limit'
-) {
-    console.error('RATE LIMIT SUPABASE REGISTER:', {
-        status: error.status,
-        code: error.code,
-        message: error.message
-    });
+                authError.status === 429 ||
+                errorCode === 'over_request_rate_limit'
+            ) {
+                console.error('RATE LIMIT SUPABASE LOGIN:', {
+                    status: authError.status,
+                    code: authError.code,
+                    message: authError.message
+                });
 
-    return res.status(429).json({
-        codigo: 'DEMASIADAS_SOLICITUDES',
-        mensaje: 'Demasiados intentos. Intenta más tarde.'
-    });
-}
+                return res.status(429).json({
+                    codigo: 'DEMASIADAS_SOLICITUDES',
+                    mensaje: 'Demasiados intentos. Intenta más tarde.'
+                });
+            }
 
             if (
                 errorCode === 'invalid_credentials' ||

@@ -1,11 +1,10 @@
-
-const TarjetasEstadisticas = ({ resumen }) => {
+const TarjetasEstadisticas = ({ resumen = {} }) => {
     const tarjetas = [
         {
             titulo: 'Solicitudes pendientes',
             cantidad: resumen?.pendientes ?? 0,
             descripcion: 'Esperando revisión',
-            icono: '🕒',
+            icono: '◷',
             clase: 'pendientes'
         },
         {
@@ -19,7 +18,7 @@ const TarjetasEstadisticas = ({ resumen }) => {
             titulo: 'Solicitudes rechazadas',
             cantidad: resumen?.rechazadas ?? 0,
             descripcion: 'No autorizadas',
-            icono: '✕',
+            icono: '×',
             clase: 'rechazadas'
         },
         {
@@ -32,18 +31,12 @@ const TarjetasEstadisticas = ({ resumen }) => {
     ];
 
     return (
-        <section className="admin-estadisticas">
+        <section className="admin-estadisticas" aria-label="Estadísticas de solicitudes">
             {tarjetas.map((tarjeta) => (
-                <article
-                    className={`admin-tarjeta ${tarjeta.clase}`}
-                    key={tarjeta.clase}
-                >
+                <article className={`admin-tarjeta ${tarjeta.clase}`} key={tarjeta.clase}>
                     <div className="admin-tarjeta-superior">
-                        <span className="admin-tarjeta-titulo">
-                            {tarjeta.titulo}
-                        </span>
-
-                        <span className="admin-tarjeta-icono">
+                        <span className="admin-tarjeta-titulo">{tarjeta.titulo}</span>
+                        <span className="admin-tarjeta-icono" aria-hidden="true">
                             {tarjeta.icono}
                         </span>
                     </div>

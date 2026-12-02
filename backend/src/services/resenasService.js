@@ -1,8 +1,8 @@
+
 const supabaseAdmin = require('../config/supabaseAdmin');
 
-// CONSULTAR TODAS LAS RESEÑAS DE UN NEGOCIO.
+// CONSULTAR TODAS LAS RESEÑAS VISIBLES DE UN NEGOCIO.
 const obtenerResenasNegocio = async (negocioId) => {
-    // Verificar que el negocio exista.
     const { data: negocio, error: errorNegocio } =
         await supabaseAdmin
             .from('negocios')
@@ -32,6 +32,7 @@ const obtenerResenasNegocio = async (negocioId) => {
             actualizado_en
         `)
         .eq('negocio_id', negocioId)
+        .eq('visible', true)
         .order('creado_en', { ascending: false });
 
     if (error) {
@@ -43,7 +44,7 @@ const obtenerResenasNegocio = async (negocioId) => {
 };
 
 
-// CONSULTAR EL MURO GENERAL DE RESEÑAS DE TODOS LOS NEGOCIOS.
+// CONSULTAR EL MURO GENERAL DE RESEÑAS VISIBLES.
 const obtenerMuroResenas = async () => {
     const { data, error } = await supabaseAdmin
         .from('resenas')
@@ -65,6 +66,7 @@ const obtenerMuroResenas = async () => {
                 )
             )
         `)
+        .eq('visible', true)
         .order('creado_en', { ascending: false });
 
     if (error) {
@@ -78,7 +80,6 @@ const obtenerMuroResenas = async () => {
         );
     }
 
-    // Evitar mostrar reseñas cuyo negocio ya no esté disponible.
     return (data || []).filter(
         (resena) => resena.negocio !== null
     );
@@ -152,6 +153,7 @@ const verificarPermisoResena = async (negocioId, perfilId) => {
         const error = new Error(
             'No puedes publicar una reseña en tu propio negocio.'
         );
+
         error.codigo = 'PROPIETARIO_NO_PUEDE_RESENAR';
         throw error;
     }
@@ -171,6 +173,7 @@ const verificarPermisoResena = async (negocioId, perfilId) => {
         const errorRol = new Error(
             'Solo los usuarios pueden publicar reseñas.'
         );
+
         errorRol.codigo = 'ROL_NO_AUTORIZADO';
         throw errorRol;
     }
@@ -197,7 +200,11 @@ const crearResena = async (
             .maybeSingle();
 
     if (errorExistente) {
-        console.error('Error al verificar reseña:', errorExistente.message);
+        console.error(
+            'Error al verificar reseña:',
+            errorExistente.message
+        );
+
         throw new Error('No fue posible verificar tu reseña.');
     }
 
@@ -205,6 +212,7 @@ const crearResena = async (
         const error = new Error(
             'Ya has publicado una reseña para este negocio.'
         );
+
         error.codigo = 'RESENA_DUPLICADA';
         throw error;
     }
@@ -234,6 +242,7 @@ const crearResena = async (
             const duplicada = new Error(
                 'Ya has publicado una reseña para este negocio.'
             );
+
             duplicada.codigo = 'RESENA_DUPLICADA';
             throw duplicada;
         }
@@ -245,7 +254,7 @@ const crearResena = async (
 };
 
 
-// ACTUALIZAR UNA RESEÑA PROPIA.
+// ACTUALIZAR UNA RESEÑA PROPIA VISIBLE.
 const actualizarResena = async (
     resenaId,
     perfilId,
@@ -261,6 +270,7 @@ const actualizarResena = async (
         })
         .eq('id', resenaId)
         .eq('autor_id', perfilId)
+        .eq('visible', true)
         .select(`
             id,
             negocio_id,
@@ -278,8 +288,9 @@ const actualizarResena = async (
 
     if (!data) {
         const errorResena = new Error(
-            'La reseña no existe o no te pertenece.'
+            'La reseña no existe, no está visible o no te pertenece.'
         );
+
         errorResena.codigo = 'RESENA_NO_ENCONTRADA';
         throw errorResena;
     }
@@ -290,6 +301,33 @@ const actualizarResena = async (
 
 // ELIMINAR UNA RESEÑA PROPIA.
 const eliminarResena = async (resenaId, perfilId) => {
+    // No permitir eliminar reseñas que tengan reportes pendientes.
+    const { data: reportesPendientes, error: errorReportes } =
+        await supabaseAdmin
+            .from('reportes_resenas')
+            .select('id')
+            .eq('resena_id', resenaId)
+            .eq('estado', 'pendiente')
+            .limit(1);
+
+    if (errorReportes) {
+        console.error(
+            'Error al verificar reportes pendientes:',
+            errorReportes.message
+        );
+
+        throw new Error('No fue posible verificar los reportes de la reseña.');
+    }
+
+    if (reportesPendientes && reportesPendientes.length > 0) {
+        const error = new Error(
+            'No puedes eliminar esta reseña porque tiene un reporte pendiente de revisión.'
+        );
+
+        error.codigo = 'RESENA_CON_REPORTE_PENDIENTE';
+        throw error;
+    }
+
     const { data, error } = await supabaseAdmin
         .from('resenas')
         .delete()
@@ -307,6 +345,7 @@ const eliminarResena = async (resenaId, perfilId) => {
         const errorResena = new Error(
             'La reseña no existe o no te pertenece.'
         );
+
         errorResena.codigo = 'RESENA_NO_ENCONTRADA';
         throw errorResena;
     }
@@ -315,7 +354,7 @@ const eliminarResena = async (resenaId, perfilId) => {
 };
 
 
-// CONSULTAR LA RESEÑA DEL USUARIO EN UN NEGOCIO.
+// CONSULTAR LA RESEÑA VISIBLE DEL USUARIO EN UN NEGOCIO.
 const obtenerResenaPropia = async (negocioId, perfilId) => {
     const { data, error } = await supabaseAdmin
         .from('resenas')
@@ -329,10 +368,15 @@ const obtenerResenaPropia = async (negocioId, perfilId) => {
         `)
         .eq('negocio_id', negocioId)
         .eq('autor_id', perfilId)
+        .eq('visible', true)
         .maybeSingle();
 
     if (error) {
-        console.error('Error al consultar reseña propia:', error.message);
+        console.error(
+            'Error al consultar reseña propia:',
+            error.message
+        );
+
         throw new Error('No fue posible consultar tu reseña.');
     }
 
@@ -347,12 +391,12 @@ const crearReporteResena = async (
     motivo,
     descripcion
 ) => {
-    // VERIFICAR QUE LA RESEÑA EXISTA.
     const { data: resena, error: errorResena } =
         await supabaseAdmin
             .from('resenas')
-            .select('id')
+            .select('id, visible')
             .eq('id', resenaId)
+            .eq('visible', true)
             .maybeSingle();
 
     if (errorResena) {
@@ -366,14 +410,13 @@ const crearReporteResena = async (
 
     if (!resena) {
         const error = new Error(
-            'La reseña que intentas reportar no existe.'
+            'La reseña no existe o ya no está disponible para reportarse.'
         );
 
-        error.codigo = 'RESENA_NO_ENCONTRADA';
+        error.codigo = 'RESENA_NO_DISPONIBLE';
         throw error;
     }
 
-    // REGISTRAR EL REPORTE.
     const { data, error } = await supabaseAdmin
         .from('reportes_resenas')
         .insert({
@@ -400,7 +443,6 @@ const crearReporteResena = async (
             error.message
         );
 
-        // EVITAR REPORTES DUPLICADOS.
         if (error.code === '23505') {
             const errorDuplicado = new Error(
                 'Ya has reportado esta reseña anteriormente.'
@@ -419,8 +461,6 @@ const crearReporteResena = async (
 
 // CONSULTAR RESUMEN DE RESEÑAS DE TODOS LOS NEGOCIOS DEL TRABAJADOR.
 const obtenerResumenResenasTrabajador = async (perfilId) => {
-
-    // CONSULTAR EXCLUSIVAMENTE LOS NEGOCIOS DEL TRABAJADOR.
     const { data: negocios, error: errorNegocios } =
         await supabaseAdmin
             .from('negocios')
@@ -439,22 +479,20 @@ const obtenerResumenResenasTrabajador = async (perfilId) => {
 
     const listaNegocios = negocios || [];
 
-    // SI NO TIENE NEGOCIOS, DEVOLVER UNA LISTA VACÍA.
     if (listaNegocios.length === 0) {
         return [];
     }
 
-    // OBTENER LOS ID DE LOS NEGOCIOS.
     const negociosIds = listaNegocios.map(
         negocio => negocio.id
     );
 
-    // CONSULTAR LAS RESEÑAS DE ESOS NEGOCIOS.
     const { data: resenas, error: errorResenas } =
         await supabaseAdmin
             .from('resenas')
             .select('negocio_id, estrellas')
-            .in('negocio_id', negociosIds);
+            .in('negocio_id', negociosIds)
+            .eq('visible', true);
 
     if (errorResenas) {
         console.error(
@@ -467,9 +505,7 @@ const obtenerResumenResenasTrabajador = async (perfilId) => {
 
     const listaResenas = resenas || [];
 
-    // GENERAR LAS ESTADÍSTICAS INDIVIDUALES DE CADA NEGOCIO.
     return listaNegocios.map(negocio => {
-
         const resenasNegocio = listaResenas.filter(
             resena => resena.negocio_id === negocio.id
         );

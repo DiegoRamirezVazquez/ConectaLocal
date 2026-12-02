@@ -1,14 +1,15 @@
 
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-
-import './administrador.css';
 
 import {
     obtenerDetalleSolicitudAdmin,
     aprobarSolicitudRequest,
     rechazarSolicitudRequest
 } from '../../services/administradorService';
+
+import './AdministradorDashboard.css';
+import './DetalleSolicitud.css';
 
 const DetalleSolicitud = () => {
     const { id } = useParams();
@@ -22,25 +23,24 @@ const DetalleSolicitud = () => {
     const [mostrarRechazo, setMostrarRechazo] = useState(false);
     const [motivo, setMotivo] = useState('');
 
-    const cargarDetalle = async () => {
+    const cargarDetalle = useCallback(async () => {
         try {
             setCargando(true);
             setError('');
 
             const resultado = await obtenerDetalleSolicitudAdmin(id);
             setDetalle(resultado);
-
         } catch (err) {
             console.error('Error al consultar detalle:', err);
             setError(err.message || 'No fue posible cargar la solicitud.');
         } finally {
             setCargando(false);
         }
-    };
+    }, [id]);
 
     useEffect(() => {
         cargarDetalle();
-    }, [id]);
+    }, [cargarDetalle]);
 
     const handleAprobar = async () => {
         const confirmar = window.confirm(
@@ -56,9 +56,11 @@ const DetalleSolicitud = () => {
 
             await aprobarSolicitudRequest(id);
 
-            setMensaje('¡Solicitud aprobada correctamente! El negocio ha sido creado.');
-            await cargarDetalle();
+            setMensaje(
+                '¡Solicitud aprobada correctamente! El negocio ha sido creado.'
+            );
 
+            await cargarDetalle();
         } catch (err) {
             console.error('Error al aprobar:', err);
             setError(err.message || 'No fue posible aprobar la solicitud.');
@@ -85,7 +87,6 @@ const DetalleSolicitud = () => {
             setMotivo('');
 
             await cargarDetalle();
-
         } catch (err) {
             console.error('Error al rechazar:', err);
             setError(err.message || 'No fue posible rechazar la solicitud.');
@@ -94,34 +95,58 @@ const DetalleSolicitud = () => {
         }
     };
 
+    const estadoTexto = {
+        pendiente: 'Pendiente de revisión',
+        aprobada: 'Aprobada',
+        rechazada: 'Rechazada'
+    };
+
+    // Estado de carga
     if (cargando) {
         return (
-            <div className="admin-contenido">
+            <main className="admin-contenido admin-detalle">
                 <div className="admin-mensaje">
-                    Cargando información de la solicitud...
+                    <span className="admin-spinner" />
+                    <p>Cargando información de la solicitud...</p>
                 </div>
-            </div>
+            </main>
         );
     }
 
+    // Error al cargar la solicitud
     if (error && !detalle) {
         return (
-            <div className="admin-contenido">
+            <main className="admin-contenido admin-detalle">
                 <div className="admin-error">
+                    <strong>No fue posible abrir la solicitud</strong>
                     <p>{error}</p>
-                    <button onClick={() => navigate('/administrador')}>
-                        Volver al panel
+
+                    <button
+                        type="button"
+                        onClick={() => navigate('/administrador/solicitudes')}
+                    >
+                        Volver a solicitudes
                     </button>
                 </div>
-            </div>
+            </main>
         );
     }
 
+    // Solicitud inexistente
     if (!detalle?.solicitud) {
         return (
-            <div className="admin-contenido">
-                No se encontró la solicitud.
-            </div>
+            <main className="admin-contenido admin-detalle">
+                <div className="admin-error">
+                    <p>No se encontró la solicitud.</p>
+
+                    <button
+                        type="button"
+                        onClick={() => navigate('/administrador/solicitudes')}
+                    >
+                        Volver a solicitudes
+                    </button>
+                </div>
+            </main>
         );
     }
 
@@ -134,24 +159,18 @@ const DetalleSolicitud = () => {
 
     const pendiente = solicitud.estado === 'pendiente';
 
-    const estadoTexto = {
-        pendiente: 'Pendiente de revisión',
-        aprobada: 'Aprobada',
-        rechazada: 'Rechazada'
-    };
-
     return (
         <main className="admin-contenido admin-detalle">
-
             <header className="admin-header">
                 <div>
                     <span className="admin-header-subtitulo">
                         CONECTALOCAL / ADMINISTRACIÓN
                     </span>
+
                     <h1>Revisión de solicitud</h1>
+
                     <p>
-                        Consulta la información y determina si cumple
-                        los requisitos para formar parte de ConectaLocal.
+                        Consulta la información del negocio antes de tomar una decisión.
                     </p>
                 </div>
 
@@ -163,7 +182,7 @@ const DetalleSolicitud = () => {
             <button
                 type="button"
                 className="admin-boton-actualizar admin-volver"
-                onClick={() => navigate('/administrador')}
+                onClick={() => navigate('/administrador/solicitudes')}
                 disabled={procesando}
             >
                 ← Volver a solicitudes
@@ -182,100 +201,140 @@ const DetalleSolicitud = () => {
             )}
 
             <div className="admin-detalle-grid">
-
+                {/* Información del solicitante */}
                 <section className="admin-detalle-card">
                     <div className="admin-card-titulo">
                         <span className="admin-card-icono">👤</span>
+
                         <div>
                             <h2>Solicitante</h2>
-                            <p>Información de la persona que solicita el registro</p>
+                            <p>
+                                Información de la persona que solicita el registro
+                            </p>
                         </div>
                     </div>
 
                     <div className="admin-dato">
                         <span>Nombre completo</span>
-                        <strong>{solicitante?.nombre || 'No disponible'}</strong>
+                        <strong>
+                            {solicitante?.nombre || 'No disponible'}
+                        </strong>
                     </div>
 
                     <div className="admin-dato">
                         <span>Correo electrónico</span>
-                        <strong>{solicitante?.email || 'No disponible'}</strong>
+                        <strong>
+                            {solicitante?.email || 'No disponible'}
+                        </strong>
                     </div>
 
                     <div className="admin-dato">
                         <span>Teléfono</span>
-                        <strong>{solicitante?.telefono || 'No disponible'}</strong>
+                        <strong>
+                            {solicitante?.telefono || 'No disponible'}
+                        </strong>
                     </div>
                 </section>
 
+                {/* Información del negocio */}
                 <section className="admin-detalle-card">
                     <div className="admin-card-titulo">
                         <span className="admin-card-icono">🏪</span>
+
                         <div>
                             <h2>Información del negocio</h2>
-                            <p>Datos principales de la actividad comercial</p>
+                            <p>
+                                Datos principales de la actividad comercial
+                            </p>
                         </div>
                     </div>
 
                     <div className="admin-dato">
                         <span>Nombre comercial</span>
-                        <strong>{solicitud.nombre_comercial || 'No especificado'}</strong>
+                        <strong>
+                            {solicitud.nombre_comercial || 'No especificado'}
+                        </strong>
                     </div>
 
                     <div className="admin-dato">
                         <span>Tipo de registro</span>
-                        <strong>{solicitud.tipo_registro || 'No especificado'}</strong>
+                        <strong>
+                            {solicitud.tipo_registro || 'No especificado'}
+                        </strong>
                     </div>
 
                     <div className="admin-dato">
                         <span>Categoría</span>
-                        <strong>{categoria?.nombre || 'No especificada'}</strong>
+                        <strong>
+                            {categoria?.nombre || 'No especificada'}
+                        </strong>
                     </div>
 
                     <div className="admin-dato admin-dato-descripcion">
                         <span>Descripción</span>
-                        <p>{solicitud.descripcion || 'No especificada'}</p>
+                        <p>
+                            {solicitud.descripcion || 'No especificada'}
+                        </p>
                     </div>
 
                     <div className="admin-dato">
                         <span>Dirección</span>
-                        <strong>{solicitud.direccion || 'No especificada'}</strong>
+                        <strong>
+                            {solicitud.direccion || 'No especificada'}
+                        </strong>
                     </div>
 
                     <div className="admin-dato">
                         <span>Zona de cobertura</span>
-                        <strong>{solicitud.zona_cobertura || 'No especificada'}</strong>
+                        <strong>
+                            {solicitud.zona_cobertura || 'No especificada'}
+                        </strong>
                     </div>
                 </section>
 
+                {/* Medios de contacto */}
                 <section className="admin-detalle-card">
                     <div className="admin-card-titulo">
-                        <span className="admin-card-icono">📞</span>
+                        <span className="admin-card-icono">☎</span>
+
                         <div>
                             <h2>Medios de contacto</h2>
-                            <p>Información para contactar al negocio</p>
+                            <p>
+                                Información para contactar al negocio
+                            </p>
                         </div>
                     </div>
 
                     <div className="admin-dato">
                         <span>Teléfono</span>
-                        <strong>{solicitud.telefono_contacto || 'No especificado'}</strong>
+                        <strong>
+                            {solicitud.telefono_contacto || 'No especificado'}
+                        </strong>
                     </div>
 
                     <div className="admin-dato">
                         <span>WhatsApp</span>
-                        <strong>{solicitud.whatsapp || 'No especificado'}</strong>
+                        <strong>
+                            {solicitud.whatsapp || 'No especificado'}
+                        </strong>
                     </div>
 
                     <div className="admin-dato">
                         <span>Correo del negocio</span>
-                        <strong>{solicitud.email_contacto || 'No especificado'}</strong>
+                        <strong>
+                            {solicitud.email_contacto || 'No especificado'}
+                        </strong>
                     </div>
 
                     <div className="admin-dato">
                         <span>Sitio web</span>
+
                         {solicitud.sitio_web ? (
-                            <a href={solicitud.sitio_web} target="_blank" rel="noreferrer">
+                            <a
+                                href={solicitud.sitio_web}
+                                target="_blank"
+                                rel="noreferrer"
+                            >
                                 Visitar sitio web ↗
                             </a>
                         ) : (
@@ -284,23 +343,31 @@ const DetalleSolicitud = () => {
                     </div>
                 </section>
 
+                {/* Ubicación */}
                 <section className="admin-detalle-card">
                     <div className="admin-card-titulo">
                         <span className="admin-card-icono">📍</span>
+
                         <div>
                             <h2>Ubicación</h2>
-                            <p>Coordenadas registradas del negocio</p>
+                            <p>
+                                Coordenadas registradas del negocio
+                            </p>
                         </div>
                     </div>
 
                     <div className="admin-dato">
                         <span>Latitud</span>
-                        <strong>{solicitud.lat ?? 'No disponible'}</strong>
+                        <strong>
+                            {solicitud.lat ?? 'No disponible'}
+                        </strong>
                     </div>
 
                     <div className="admin-dato">
                         <span>Longitud</span>
-                        <strong>{solicitud.lng ?? 'No disponible'}</strong>
+                        <strong>
+                            {solicitud.lng ?? 'No disponible'}
+                        </strong>
                     </div>
 
                     {solicitud.lat != null && solicitud.lng != null && (
@@ -315,18 +382,22 @@ const DetalleSolicitud = () => {
                     )}
                 </section>
 
+                {/* Fotografías */}
                 <section className="admin-detalle-card admin-fotografias-card">
                     <div className="admin-card-titulo">
-                        <span className="admin-card-icono">📷</span>
+                        <span className="admin-card-icono">▧</span>
+
                         <div>
                             <h2>Fotografías del negocio</h2>
-                            <p>Imágenes adjuntadas durante la solicitud</p>
+                            <p>
+                                Imágenes adjuntadas durante la solicitud
+                            </p>
                         </div>
                     </div>
 
                     {fotografias?.length > 0 ? (
                         <div className="admin-fotos">
-                            {fotografias.map(foto => (
+                            {fotografias.map((foto) => (
                                 <a
                                     key={foto.id}
                                     href={foto.url}
@@ -336,9 +407,15 @@ const DetalleSolicitud = () => {
                                 >
                                     <img
                                         src={foto.url}
-                                        alt={foto.nombre_archivo || 'Fotografía del negocio'}
+                                        alt={
+                                            foto.nombre_archivo ||
+                                            'Fotografía del negocio'
+                                        }
                                     />
-                                    <span>{foto.nombre_archivo || 'Ver fotografía'}</span>
+
+                                    <span>
+                                        {foto.nombre_archivo || 'Ver fotografía'}
+                                    </span>
                                 </a>
                             ))}
                         </div>
@@ -349,16 +426,22 @@ const DetalleSolicitud = () => {
                     )}
                 </section>
 
+                {/* Estado de revisión */}
                 <section className="admin-detalle-card admin-estado-card">
                     <div className="admin-card-titulo">
-                        <span className="admin-card-icono">📋</span>
+                        <span className="admin-card-icono">✓</span>
+
                         <div>
                             <h2>Estado de revisión</h2>
-                            <p>Situación actual de la solicitud</p>
+                            <p>
+                                Situación actual de la solicitud
+                            </p>
                         </div>
                     </div>
 
-                    <span className={`admin-estado admin-estado-grande ${solicitud.estado}`}>
+                    <span
+                        className={`admin-estado admin-estado-grande ${solicitud.estado}`}
+                    >
                         {estadoTexto[solicitud.estado] || solicitud.estado}
                     </span>
 
@@ -373,21 +456,25 @@ const DetalleSolicitud = () => {
                         <div className="admin-dato">
                             <span>Fecha de revisión</span>
                             <strong>
-                                {new Date(solicitud.revisado_en).toLocaleString('es-MX')}
+                                {new Date(
+                                    solicitud.revisado_en
+                                ).toLocaleString('es-MX')}
                             </strong>
                         </div>
                     )}
                 </section>
-
             </div>
 
+            {/* Acciones administrativas */}
             {pendiente && (
                 <section className="admin-revision-panel">
                     <div>
                         <span className="admin-header-subtitulo">
                             ACCIÓN ADMINISTRATIVA
                         </span>
+
                         <h2>Resolver solicitud</h2>
+
                         <p>
                             Revisa los datos antes de tomar una decisión.
                             Esta acción actualizará el estado de la solicitud.
@@ -402,7 +489,9 @@ const DetalleSolicitud = () => {
                                 onClick={handleAprobar}
                                 disabled={procesando}
                             >
-                                {procesando ? 'Procesando...' : '✓ Aprobar solicitud'}
+                                {procesando
+                                    ? 'Procesando...'
+                                    : '✓ Aprobar solicitud'}
                             </button>
 
                             <button
@@ -441,7 +530,9 @@ const DetalleSolicitud = () => {
                                     onClick={handleRechazar}
                                     disabled={procesando || !motivo.trim()}
                                 >
-                                    {procesando ? 'Procesando...' : 'Confirmar rechazo'}
+                                    {procesando
+                                        ? 'Procesando...'
+                                        : 'Confirmar rechazo'}
                                 </button>
 
                                 <button
@@ -460,7 +551,6 @@ const DetalleSolicitud = () => {
                     )}
                 </section>
             )}
-
         </main>
     );
 };

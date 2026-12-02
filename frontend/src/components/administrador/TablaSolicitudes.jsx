@@ -1,6 +1,4 @@
-
 const TablaSolicitudes = ({ solicitudes = [], onVerDetalle }) => {
-
     const obtenerEstado = (estado) => {
         const estados = {
             pendiente: 'Pendiente',
@@ -8,13 +6,16 @@ const TablaSolicitudes = ({ solicitudes = [], onVerDetalle }) => {
             rechazada: 'Rechazada'
         };
 
-        return estados[estado] || estado;
+        return estados[estado] || estado || 'Sin estado';
     };
 
     const formatearFecha = (fecha) => {
         if (!fecha) return 'Sin fecha';
 
-        return new Date(fecha).toLocaleDateString('es-MX', {
+        const fechaValida = new Date(fecha);
+        if (Number.isNaN(fechaValida.getTime())) return 'Sin fecha';
+
+        return fechaValida.toLocaleDateString('es-MX', {
             day: '2-digit',
             month: 'short',
             year: 'numeric'
@@ -24,7 +25,7 @@ const TablaSolicitudes = ({ solicitudes = [], onVerDetalle }) => {
     if (solicitudes.length === 0) {
         return (
             <div className="admin-tabla-vacia">
-                <span>📋</span>
+                <span aria-hidden="true">▤</span>
                 <h3>No hay solicitudes disponibles</h3>
                 <p>Cuando recibas nuevas solicitudes aparecerán aquí.</p>
             </div>
@@ -51,25 +52,19 @@ const TablaSolicitudes = ({ solicitudes = [], onVerDetalle }) => {
                         <tr key={solicitud.id}>
                             <td>
                                 <div className="admin-solicitante">
-                                    <strong>
-                                        {solicitud.solicitante?.nombre || 'Sin nombre'}
-                                    </strong>
-
-                                    <span>
-                                        {solicitud.solicitante?.email || 'Sin correo'}
-                                    </span>
+                                    <strong>{solicitud.solicitante?.nombre || 'Sin nombre'}</strong>
+                                    <span>{solicitud.solicitante?.email || 'Sin correo'}</span>
                                 </div>
                             </td>
 
-                            <td>
-                                {solicitud.nombre_comercial}
-                            </td>
+                            <td>{solicitud.nombre_comercial || 'Sin actividad'}</td>
 
                             <td>
                                 <span className="admin-categoria">
-                                    {solicitud.categoria?.icono || '📁'}
-                                    {' '}
-                                    {solicitud.categoria?.nombre || 'Sin categoría'}
+                                    <span aria-hidden="true">
+                                        {solicitud.categoria?.icono || '📁'}
+                                    </span>
+                                    <span>{solicitud.categoria?.nombre || 'Sin categoría'}</span>
                                 </span>
                             </td>
 
@@ -79,12 +74,10 @@ const TablaSolicitudes = ({ solicitudes = [], onVerDetalle }) => {
                                     : 'Negocio'}
                             </td>
 
-                            <td>
-                                {formatearFecha(solicitud.enviada_en)}
-                            </td>
+                            <td>{formatearFecha(solicitud.enviada_en)}</td>
 
                             <td>
-                                <span className={`admin-estado ${solicitud.estado}`}>
+                                <span className={`admin-estado ${solicitud.estado || ''}`}>
                                     {obtenerEstado(solicitud.estado)}
                                 </span>
                             </td>
